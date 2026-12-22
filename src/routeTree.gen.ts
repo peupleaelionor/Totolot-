@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as CommentCaMarcheRouteImport } from './routes/comment-ca-marche'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EvenementsRouteImport } from './routes/evenements'
+import { Route as JouerRouteImport } from './routes/jouer'
 import { Route as JoueursRouteImport } from './routes/joueurs'
 import { Route as PartenairesRouteImport } from './routes/partenaires'
 
@@ -36,6 +38,16 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EvenementsRoute = EvenementsRouteImport.update({
+  id: '/evenements',
+  path: '/evenements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JouerRoute = JouerRouteImport.update({
+  id: '/jouer',
+  path: '/jouer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JoueursRoute = JoueursRouteImport.update({
   id: '/joueurs',
   path: '/joueurs',
@@ -52,6 +64,8 @@ export interface FileRoutesByFullPath {
   '/a-propos': typeof AProposRoute
   '/comment-ca-marche': typeof CommentCaMarcheRoute
   '/contact': typeof ContactRoute
+  '/evenements': typeof EvenementsRoute
+  '/jouer': typeof JouerRoute
   '/joueurs': typeof JoueursRoute
   '/partenaires': typeof PartenairesRoute
 }
@@ -60,6 +74,8 @@ export interface FileRoutesByTo {
   '/a-propos': typeof AProposRoute
   '/comment-ca-marche': typeof CommentCaMarcheRoute
   '/contact': typeof ContactRoute
+  '/evenements': typeof EvenementsRoute
+  '/jouer': typeof JouerRoute
   '/joueurs': typeof JoueursRoute
   '/partenaires': typeof PartenairesRoute
 }
@@ -69,6 +85,8 @@ export interface FileRoutesById {
   '/a-propos': typeof AProposRoute
   '/comment-ca-marche': typeof CommentCaMarcheRoute
   '/contact': typeof ContactRoute
+  '/evenements': typeof EvenementsRoute
+  '/jouer': typeof JouerRoute
   '/joueurs': typeof JoueursRoute
   '/partenaires': typeof PartenairesRoute
 }
@@ -79,6 +97,8 @@ export interface FileRouteTypes {
     | '/a-propos'
     | '/comment-ca-marche'
     | '/contact'
+    | '/evenements'
+    | '/jouer'
     | '/joueurs'
     | '/partenaires'
   fileRoutesByTo: FileRoutesByTo
@@ -87,6 +107,8 @@ export interface FileRouteTypes {
     | '/a-propos'
     | '/comment-ca-marche'
     | '/contact'
+    | '/evenements'
+    | '/jouer'
     | '/joueurs'
     | '/partenaires'
   id:
@@ -95,6 +117,8 @@ export interface FileRouteTypes {
     | '/a-propos'
     | '/comment-ca-marche'
     | '/contact'
+    | '/evenements'
+    | '/jouer'
     | '/joueurs'
     | '/partenaires'
   fileRoutesById: FileRoutesById
@@ -104,6 +128,8 @@ export interface RootRouteChildren {
   AProposRoute: typeof AProposRoute
   CommentCaMarcheRoute: typeof CommentCaMarcheRoute
   ContactRoute: typeof ContactRoute
+  EvenementsRoute: typeof EvenementsRoute
+  JouerRoute: typeof JouerRoute
   JoueursRoute: typeof JoueursRoute
   PartenairesRoute: typeof PartenairesRoute
 }
@@ -138,6 +164,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/evenements': {
+      id: '/evenements'
+      path: '/evenements'
+      fullPath: '/evenements'
+      preLoaderRoute: typeof EvenementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jouer': {
+      id: '/jouer'
+      path: '/jouer'
+      fullPath: '/jouer'
+      preLoaderRoute: typeof JouerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/joueurs': {
       id: '/joueurs'
       path: '/joueurs'
@@ -160,6 +200,8 @@ const rootRouteChildren: RootRouteChildren = {
   AProposRoute: AProposRoute,
   CommentCaMarcheRoute: CommentCaMarcheRoute,
   ContactRoute: ContactRoute,
+  EvenementsRoute: EvenementsRoute,
+  JouerRoute: JouerRoute,
   JoueursRoute: JoueursRoute,
   PartenairesRoute: PartenairesRoute,
 }

@@ -4,10 +4,10 @@ import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export const nav = [
-  { to: "/comment-ca-marche", label: "Comment ça marche" },
-  { to: "/joueurs", label: "Joueurs" },
+  { to: "/jouer", label: "Jouer" },
+  { to: "/evenements", label: "Événements" },
   { to: "/partenaires", label: "Partenaires" },
-  { to: "/a-propos", label: "Vision" },
+  { to: "/contact", label: "Contact" },
 ] as const;
 
 const tap =

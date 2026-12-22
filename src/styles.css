@@ -68,10 +68,6 @@
   }
 }
 
-@utility rise {
-  animation: rise 700ms cubic-bezier(0.2, 0, 0, 1) both;
-}
-
 @keyframes rise {
   from {
     opacity: 0;
@@ -81,4 +77,36 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+@keyframes floaty {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility rise {
+  animation: rise 700ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@utility floaty {
+  animation: floaty 2.4s ease-in-out infinite alternate;
+}
+
+@utility pop-in {
+  animation: pop-in 420ms cubic-bezier(0.2, 0, 0, 1) both;
 }
