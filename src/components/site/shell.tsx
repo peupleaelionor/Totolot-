@@ -1,11 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, Pause, Play, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { quizCopy } from "@/lib/quiz/copy";
 import { useI18n } from "@/lib/i18n/locale";
 import { cn } from "@/lib/cn";
 
 const tap =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-base font-semibold transition-colors duration-150 ease-out active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-night";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-base font-semibold transition-colors duration-150 ease-out active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-night disabled:opacity-40";
 
 export function cta(tone: "wine" | "red" | "ghost" | "light" | "navy" | "blue" = "red") {
   return cn(
@@ -53,13 +54,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
 function Header() {
   const { t, locale, setLocale } = useI18n();
+  const game = quizCopy[locale];
   const [open, setOpen] = useState(false);
   const [motion, setMotion] = useState(true);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const links = [
     { to: "/jouer" as const, label: t.nav.play },
-    { to: "/evenements" as const, label: t.nav.events },
-    { to: "/carte" as const, label: t.nav.map },
+    { to: "/villes" as const, label: game.towns },
+    { to: "/couronnes" as const, label: game.crowns },
     { to: "/partenaires" as const, label: t.nav.offer },
     { to: "/a-propos" as const, label: t.nav.about },
   ];
@@ -169,9 +171,11 @@ function Header() {
 }
 
 function Footer() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const game = quizCopy[locale];
   const links = [
-    { to: "/comment-ca-marche" as const, label: t.how.title },
+    { to: "/villes" as const, label: game.towns },
+    { to: "/couronnes" as const, label: game.crowns },
     { to: "/faq" as const, label: "FAQ" },
     { to: "/securite" as const, label: t.safety.title },
     { to: "/joueurs" as const, label: t.wallet.title },

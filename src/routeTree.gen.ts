@@ -16,6 +16,7 @@ import { Route as CommentCaMarcheRouteImport } from './routes/comment-ca-marche'
 import { Route as CommerceRouteImport } from './routes/commerce'
 import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CouronnesRouteImport } from './routes/couronnes'
 import { Route as EvenementsRouteImport } from './routes/evenements'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as JouerRouteImport } from './routes/jouer'
@@ -28,6 +29,7 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SecuriteRouteImport } from './routes/securite'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TableauRouteImport } from './routes/tableau'
+import { Route as VillesRouteImport } from './routes/villes'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -62,6 +64,11 @@ const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CouronnesRoute = CouronnesRouteImport.update({
+  id: '/couronnes',
+  path: '/couronnes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EvenementsRoute = EvenementsRouteImport.update({
@@ -124,6 +131,11 @@ const TableauRoute = TableauRouteImport.update({
   path: '/tableau',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VillesRoute = VillesRouteImport.update({
+  id: '/villes',
+  path: '/villes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -133,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/commerce': typeof CommerceRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
+  '/couronnes': typeof CouronnesRoute
   '/evenements': typeof EvenementsRoute
   '/faq': typeof FaqRoute
   '/jouer': typeof JouerRoute
@@ -145,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/securite': typeof SecuriteRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tableau': typeof TableauRoute
+  '/villes': typeof VillesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -154,6 +168,7 @@ export interface FileRoutesByTo {
   '/commerce': typeof CommerceRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
+  '/couronnes': typeof CouronnesRoute
   '/evenements': typeof EvenementsRoute
   '/faq': typeof FaqRoute
   '/jouer': typeof JouerRoute
@@ -166,6 +181,7 @@ export interface FileRoutesByTo {
   '/securite': typeof SecuriteRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tableau': typeof TableauRoute
+  '/villes': typeof VillesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -176,6 +192,7 @@ export interface FileRoutesById {
   '/commerce': typeof CommerceRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
+  '/couronnes': typeof CouronnesRoute
   '/evenements': typeof EvenementsRoute
   '/faq': typeof FaqRoute
   '/jouer': typeof JouerRoute
@@ -188,6 +205,7 @@ export interface FileRoutesById {
   '/securite': typeof SecuriteRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tableau': typeof TableauRoute
+  '/villes': typeof VillesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -199,6 +217,7 @@ export interface FileRouteTypes {
     | '/commerce'
     | '/confidentialite'
     | '/contact'
+    | '/couronnes'
     | '/evenements'
     | '/faq'
     | '/jouer'
@@ -211,6 +230,7 @@ export interface FileRouteTypes {
     | '/securite'
     | '/sitemap.xml'
     | '/tableau'
+    | '/villes'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -220,6 +240,7 @@ export interface FileRouteTypes {
     | '/commerce'
     | '/confidentialite'
     | '/contact'
+    | '/couronnes'
     | '/evenements'
     | '/faq'
     | '/jouer'
@@ -232,6 +253,7 @@ export interface FileRouteTypes {
     | '/securite'
     | '/sitemap.xml'
     | '/tableau'
+    | '/villes'
   id:
     | '__root__'
     | '/'
@@ -241,6 +263,7 @@ export interface FileRouteTypes {
     | '/commerce'
     | '/confidentialite'
     | '/contact'
+    | '/couronnes'
     | '/evenements'
     | '/faq'
     | '/jouer'
@@ -253,6 +276,7 @@ export interface FileRouteTypes {
     | '/securite'
     | '/sitemap.xml'
     | '/tableau'
+    | '/villes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -263,6 +287,7 @@ export interface RootRouteChildren {
   CommerceRoute: typeof CommerceRoute
   ConfidentialiteRoute: typeof ConfidentialiteRoute
   ContactRoute: typeof ContactRoute
+  CouronnesRoute: typeof CouronnesRoute
   EvenementsRoute: typeof EvenementsRoute
   FaqRoute: typeof FaqRoute
   JouerRoute: typeof JouerRoute
@@ -275,6 +300,7 @@ export interface RootRouteChildren {
   SecuriteRoute: typeof SecuriteRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TableauRoute: typeof TableauRoute
+  VillesRoute: typeof VillesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -326,6 +352,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/couronnes': {
+      id: '/couronnes'
+      path: '/couronnes'
+      fullPath: '/couronnes'
+      preLoaderRoute: typeof CouronnesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/evenements': {
@@ -412,6 +445,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TableauRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/villes': {
+      id: '/villes'
+      path: '/villes'
+      fullPath: '/villes'
+      preLoaderRoute: typeof VillesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -423,6 +463,7 @@ const rootRouteChildren: RootRouteChildren = {
   CommerceRoute: CommerceRoute,
   ConfidentialiteRoute: ConfidentialiteRoute,
   ContactRoute: ContactRoute,
+  CouronnesRoute: CouronnesRoute,
   EvenementsRoute: EvenementsRoute,
   FaqRoute: FaqRoute,
   JouerRoute: JouerRoute,
@@ -435,6 +476,7 @@ const rootRouteChildren: RootRouteChildren = {
   SecuriteRoute: SecuriteRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TableauRoute: TableauRoute,
+  VillesRoute: VillesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

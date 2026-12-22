@@ -20,13 +20,13 @@ const fr = {
     kicker: "Totolot",
     titleA: "Ta ville",
     titleB: "est un trésor.",
-    lead: "Tu es sur place. Dix questions. Le lot se débloque.",
+    lead: "Sept questions. Une battle. Le lot se débloque.",
     play: "Je joue",
     offer: "Devenir partenaire",
     stepsTitle: "Comment jouer",
     steps: [
       { n: "1", title: "Tu es là", text: "Marché, fête, festival, match. Là où les gens sont déjà." },
-      { n: "2", title: "Tu réponds", text: "Dix questions courtes. Nettes. Comme un quiz." },
+      { n: "2", title: "Tu réponds", text: "Une manche, ou une battle. Les questions ne reviennent qu’une fois le réservoir fini." },
       { n: "3", title: "Tu débloques", text: "Le lot s’ouvre. Il est réel. Il se retire sur place." },
     ],
     pilotKicker: "Partenaires",
@@ -187,7 +187,7 @@ const fr = {
     mentionsBody:
       "Totolot est un projet porté par Kevin Bolele. Publication en préparation : pas de numéro d’immatriculation affiché tant qu’il n’est pas attribué. Contact : le formulaire du site. Hébergement du code : GitHub. Mise en ligne prévue sur Vercel.",
     privacyBody:
-      "Pas de traceur publicitaire, pas de cookie de mesure d’audience. Le site mémorise seulement votre langue et, si vous jouez, votre score, sur cet appareil. Le formulaire envoie votre nom, e-mail, ville et message pour vous répondre, et déclenche un e-mail de confirmation. Vous pouvez écrire pour demander l’effacement.",
+      "Pas de traceur publicitaire, pas de cookie de mesure d’audience. Le site mémorise sur cet appareil la langue, les questions déjà vues, le score et les couronnes. Une demande de ville envoie seulement un jeton aléatoire et le nom de la ville, pour compter l’intérêt, sans compte. Le formulaire envoie votre nom, e-mail, ville et message pour vous répondre, et déclenche un e-mail de confirmation. Vous pouvez écrire pour demander l’effacement.",
     rulesBody:
       "Le jeu est gratuit. Il se joue dans des lieux publics. Le lot est remis par le commerçant, sur présentation du QR, pendant ses horaires. Les enfants sont avec un adulte. Totolot peut interrompre un parcours. Les lots dépendent des stocks du partenaire. Ceci est le règlement du pilote, pas un jeu d’argent.",
   },
@@ -229,13 +229,13 @@ const en: typeof fr = {
     kicker: "Totolot",
     titleA: "Your city",
     titleB: "is the treasure.",
-    lead: "You are there. Ten questions. The prize unlocks.",
+    lead: "Seven questions. A battle. The prize unlocks.",
     play: "I play",
     offer: "Become a partner",
     stepsTitle: "How to play",
     steps: [
       { n: "1", title: "You are there", text: "Market, fair, festival, match. Where people already are." },
-      { n: "2", title: "You answer", text: "Ten short questions. Sharp. Like a quiz." },
+      { n: "2", title: "You answer", text: "A round, or a battle. Questions do not return until the bank is finished." },
       { n: "3", title: "You unlock", text: "The prize opens. It is real. You pick it up on site." },
     ],
     pilotKicker: "Partners",
@@ -390,7 +390,7 @@ const en: typeof fr = {
     mentionsBody:
       "Totolot is a project led by Kevin Bolele. Publication in preparation: no registration number is shown until one exists. Contact: the site form. Code hosted on GitHub. Launch planned on Vercel.",
     privacyBody:
-      "No advertising trackers and no audience cookies. The site only remembers your language and, if you play, your score, on this device. The form sends your name, email, city and message so we can reply, and triggers a confirmation email. You can write to ask for deletion.",
+      "No advertising trackers and no audience cookies. On this device the site remembers your language, the questions already seen, your score and your crowns. A town request sends only a random token and the town name, to count interest, without an account. The form sends your name, email, city and message so we can reply, and triggers a confirmation email. You can write to ask for deletion.",
     rulesBody:
       "The game is free. It is played in public places. The prize is handed over by the shop, when the QR is shown, during opening hours. Children are with an adult. Totolot may stop a route. Prizes depend on the partner’s stock. These are the pilot rules, not a gambling game.",
   },
