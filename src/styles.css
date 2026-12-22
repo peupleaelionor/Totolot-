@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: "Syne", "Avenir Next", system-ui, sans-serif;
   --font-sans: "Outfit", "Avenir Next", system-ui, sans-serif;
 
-  --color-night: #3c1020;
-  --color-ink: #3c1020;
-  --color-muted: #5c3142;
+  --color-night: #16171c;
+  --color-ink: #16171c;
+  --color-muted: #3e4048;
   --color-white: #ffffff;
   --color-paper: #ffffff;
-  --color-cream: #fffdf8;
-  --color-sand: #fffdf8;
-  --color-line: #e4c27a;
-  --color-blue: #6b2438;
-  --color-wine: #6b2438;
-  --color-wine-deep: #3c1020;
-  --color-navy: #3c1020;
-  --color-gold: #e4c27a;
-  --color-gold-soft: #f8edd4;
-  --color-red: #3c1020;
+  --color-cream: #f4f5f7;
+  --color-sand: #f4f5f7;
+  --color-line: #16171c;
+  --color-blue: #7b0e14;
+  --color-wine: #7b0e14;
+  --color-wine-deep: #7b0e14;
+  --color-navy: #16171c;
+  --color-gold: #fdc71c;
+  --color-gold-soft: #f4f5f7;
+  --color-red: #7b0e14;
 
   --radius-xl: 1.5rem;
 }
@@ -81,7 +81,7 @@
 }
 
 .map-dots {
-  background-image: radial-gradient(circle, var(--color-gold) 1.5px, transparent 1.6px);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--color-night) 16%, transparent) 1.5px, transparent 1.6px);
   background-size: 22px 22px;
 }
 

@@ -18,16 +18,18 @@ export function cta(tone: "wine" | "red" | "ghost" | "light" | "navy" | "blue" =
   );
 }
 
-function Mark() {
+export function Mark({ className = "size-9" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 40 48" className="size-9 text-night" aria-hidden>
+    <svg viewBox="0 0 64 84" className={className} aria-hidden>
       <path
-        fill="currentColor"
-        d="M20 1.2C12 1.2 5.5 7.5 5.5 15.6 5.5 26.6 20 46.5 20 46.5S34.5 26.6 34.5 15.6C34.5 7.5 28 1.2 20 1.2z"
+        fill="var(--color-red)"
+        d="M32 2C16.5 2 4 14.2 4 29.4 4 48 32 82 32 82s28-34 28-52.6C60 14.2 47.5 2 32 2z"
       />
-      <rect x="12" y="12" width="16" height="11" rx="1.4" fill="var(--color-gold)" />
-      <path d="M12 15.2h16" stroke="currentColor" strokeWidth="1.4" />
-      <rect x="17.3" y="16.1" width="5.4" height="4.2" rx="0.6" fill="currentColor" />
+      <path fill="var(--color-gold)" d="M18 34h28l-2-10H20z" />
+      <rect x="28" y="21" width="8" height="3.5" rx="1.2" fill="var(--color-gold)" />
+      <rect x="16" y="34" width="32" height="18" rx="3" fill="var(--color-gold)" />
+      <circle cx="32" cy="36" r="9" fill="var(--color-gold)" />
+      <circle cx="32" cy="36" r="6.2" fill="#ffffff" />
     </svg>
   );
 }
@@ -81,7 +83,7 @@ function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gold bg-white text-night">
+    <header className="sticky top-0 z-40 border-b border-night bg-white text-night">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-5 py-3 md:px-8">
         <Link
           to="/"
@@ -150,7 +152,7 @@ function Header() {
         )}
       >
         <div className="overflow-hidden" inert={open ? undefined : true}>
-          <nav id="menu-mobile" className="flex flex-col gap-1 border-t border-gold px-5 py-4">
+          <nav id="menu-mobile" className="flex flex-col gap-1 border-t border-night px-5 py-4">
             {links.map((item) => (
               <Link key={item.to} to={item.to} className="flex min-h-11 items-center rounded-xl px-3 text-night">
                 {item.label}
@@ -182,7 +184,7 @@ function Footer() {
   return (
     <footer className="border-t border-night bg-night text-white">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-10 md:px-8">
-        <p className="font-display text-3xl text-gold">{t.signature}</p>
+        <p className="font-display text-3xl text-white">{t.signature}</p>
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
           {links.map((item) => (
             <li key={item.to}>

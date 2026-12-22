@@ -9,7 +9,7 @@ export const Route = createFileRoute("/jouer")({
       { title: "Totolot — 10 questions" },
       {
         name: "description",
-        content: "Simulation Totolot au marché des Capucins : 10 questions, un lot de démonstration.",
+        content: "Dix questions. Le lot se débloque.",
       },
     ],
   }),
@@ -18,13 +18,40 @@ export const Route = createFileRoute("/jouer")({
 
 function PlayPage() {
   const { t, formatDay } = useI18n();
-  const questions = t.questions;
   const [started, setStarted] = useState(false);
+  const [deck, setDeck] = useState(t.questions);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
+  const questions = deck;
   const done = started && index >= questions.length;
   const question = questions[index];
+
+  function mix(source: typeof t.questions) {
+    return source.map((item) => {
+      const order = item.choices.map((_, choice) => choice);
+      for (let cursor = order.length - 1; cursor > 0; cursor -= 1) {
+        const swap = Math.floor(Math.random() * (cursor + 1));
+        const hold = order[cursor];
+        order[cursor] = order[swap];
+        order[swap] = hold;
+      }
+      return {
+        prompt: item.prompt,
+        why: item.why,
+        choices: order.map((choice) => item.choices[choice]),
+        answer: order.indexOf(item.answer),
+      };
+    });
+  }
+
+  function begin() {
+    setDeck(mix(t.questions));
+    setStarted(true);
+    setIndex(0);
+    setPicked(null);
+    setScore(0);
+  }
 
   function choose(choice: number) {
     if (picked !== null || !question) return;
@@ -43,10 +70,7 @@ function PlayPage() {
   }
 
   function replay() {
-    setStarted(true);
-    setIndex(0);
-    setPicked(null);
-    setScore(0);
+    begin();
   }
 
   const tone = score >= 8 ? t.play.high : score >= 5 ? t.play.mid : t.play.low;
@@ -59,7 +83,7 @@ function PlayPage() {
         <p className="mt-3 text-lg">{t.play.lead}</p>
 
         {!started ? (
-          <button type="button" className={cta("red") + " mt-8"} onClick={() => setStarted(true)}>
+          <button type="button" className={cta("red") + " mt-8"} onClick={begin}>
             {t.play.start}
           </button>
         ) : null}
@@ -86,7 +110,7 @@ function PlayPage() {
                     onClick={() => choose(choiceIndex)}
                     className={
                       show && correct
-                        ? "min-h-11 rounded-xl bg-blue px-4 py-3 text-left text-base font-semibold text-white"
+                        ? "min-h-11 rounded-xl bg-gold px-4 py-3 text-left text-base font-semibold text-night"
                         : show && selected
                           ? "min-h-11 rounded-xl border-2 border-red bg-white px-4 py-3 text-left text-base text-night"
                           : "min-h-11 rounded-xl border border-night bg-white px-4 py-3 text-left text-base text-night"
@@ -116,7 +140,7 @@ function PlayPage() {
               {score}/{questions.length}
             </p>
             <p className="mt-2 text-sm">{formatDay(new Date())}</p>
-            <p className={"mt-4 rounded-xl px-4 py-3 text-base font-semibold text-white " + (score >= 8 ? "bg-red" : "bg-blue")}>
+            <p className={"mt-4 rounded-xl px-4 py-3 text-base font-semibold " + (score >= 8 ? "bg-gold text-night" : "bg-red text-white")}>
               {tone}
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">

@@ -6,7 +6,7 @@ export const Route = createFileRoute("/mentions")({
   head: () => ({
     meta: [
       { title: "Totolot — Mentions légales / Legal notice" },
-      { name: "description", content: "Mentions légales de Totolot, projet de Kevin Bolele à Bordeaux." },
+      { name: "description", content: "Mentions légales de Totolot, projet de Kevin Bolele." },
     ],
   }),
   component: LegalPage,

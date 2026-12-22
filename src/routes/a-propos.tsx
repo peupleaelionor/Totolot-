@@ -6,7 +6,7 @@ export const Route = createFileRoute("/a-propos")({
   head: () => ({
     meta: [
       { title: "Totolot — À propos / About" },
-      { name: "description", content: "Totolot, porté par Kevin Bolele à Bordeaux. Mission, calendrier, pas de faux témoignages." },
+      { name: "description", content: "Totolot, porté par Kevin Bolele. Un jeu. Un lieu. Un lot réel." },
     ],
   }),
   component: AboutPage,

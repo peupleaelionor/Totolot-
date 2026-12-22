@@ -6,7 +6,7 @@ export const Route = createFileRoute("/evenements")({
   head: () => ({
     meta: [
       { title: "Totolot — Événements / Events" },
-      { name: "description", content: "Événements Totolot : Bordeaux maintenant, puis la France. Markets, fairs, festivals." },
+      { name: "description", content: "Marché, festival, fête, match. Le jeu s'ouvre là où les gens sont déjà dehors." },
     ],
   }),
   component: EventsPage,

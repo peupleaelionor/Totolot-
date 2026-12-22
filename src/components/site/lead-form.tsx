@@ -9,7 +9,7 @@ export function LeadForm({ intention }: { intention: Intention }) {
   const { t, locale } = useI18n();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [city, setCity] = useState("Bordeaux");
+  const [city, setCity] = useState("");
   const [message, setMessage] = useState("");
   const [company, setCompany] = useState("");
   const [status, setStatus] = useState<"idle" | "wait" | "ok" | "fail">("idle");
