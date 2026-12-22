@@ -1,15 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { cta, SiteShell } from "@/components/site/shell";
-import { questions, type Choice } from "@/lib/simulation";
+import { useI18n } from "@/lib/i18n/locale";
 
 export const Route = createFileRoute("/jouer")({
   head: () => ({
     meta: [
-      { title: "10 questions — Totolot" },
+      { title: "Totolot — 10 questions" },
       {
         name: "description",
-        content: "Simulation d’un événement Totolot à Bordeaux : 10 questions simples, puis le lot.",
+        content: "Simulation Totolot au marché des Capucins : 10 questions, un lot de démonstration.",
       },
     ],
   }),
@@ -17,24 +17,29 @@ export const Route = createFileRoute("/jouer")({
 });
 
 function PlayPage() {
+  const { t, formatDay } = useI18n();
+  const questions = t.questions;
   const [started, setStarted] = useState(false);
   const [index, setIndex] = useState(0);
-  const [picked, setPicked] = useState<Choice | null>(null);
+  const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
-
   const done = started && index >= questions.length;
   const question = questions[index];
-  const locked = picked !== null;
 
-  function choose(choice: Choice) {
-    if (locked || !question) return;
+  function choose(choice: number) {
+    if (picked !== null || !question) return;
     setPicked(choice);
-    if (choice === question.answer) setScore((s) => s + 1);
+    if (choice === question.answer) setScore((value) => value + 1);
   }
 
   function next() {
+    const upcoming = index + 1;
+    if (upcoming >= questions.length) {
+      const payload = { score, total: questions.length, at: Date.now() };
+      localStorage.setItem("totolot-score", JSON.stringify(payload));
+    }
     setPicked(null);
-    setIndex((i) => i + 1);
+    setIndex(upcoming);
   }
 
   function replay() {
@@ -44,49 +49,47 @@ function PlayPage() {
     setScore(0);
   }
 
+  const tone = score >= 8 ? t.play.high : score >= 5 ? t.play.mid : t.play.low;
+
   return (
     <SiteShell>
-      <div className="mx-auto w-full max-w-xl px-5 py-10 md:py-16">
-        <p className="text-sm font-medium text-wine">Simulation · Bordeaux</p>
-        <h1 className="mt-2 font-display text-4xl">Marché des Capucins</h1>
-        <p className="mt-2 text-muted">10 questions. Une bonne réponse, un pas de plus vers le lot.</p>
+      <div className="mx-auto w-full max-w-xl px-5 py-12 md:py-16">
+        <p className="text-sm font-semibold text-blue">{t.play.kicker}</p>
+        <h1 className="mt-2 font-display text-5xl">{t.play.title}</h1>
+        <p className="mt-3 text-lg">{t.play.lead}</p>
 
         {!started ? (
-          <button type="button" className={cta("wine") + " mt-8"} onClick={() => setStarted(true)}>
-            C’est parti
+          <button type="button" className={cta("red") + " mt-8"} onClick={() => setStarted(true)}>
+            {t.play.start}
           </button>
         ) : null}
 
         {started && !done && question ? (
           <div key={index} className="pop-in mt-8">
-            <p className="text-sm tabular-nums text-muted">
-              Question {index + 1} / {questions.length}
+            <p className="text-sm tabular-nums">
+              {t.play.question} {index + 1} / {questions.length}
             </p>
-            <div className="mt-2 h-2 overflow-hidden rounded-full bg-sand">
-              <div
-                className="h-full bg-wine transition-[width] duration-200 ease-out"
-                style={{ width: `${(index / questions.length) * 100}%` }}
-              />
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-white outline outline-1 outline-night">
+              <div className="h-full bg-blue" style={{ width: `${(index / questions.length) * 100}%` }} />
             </div>
             <h2 className="mt-6 font-display text-3xl">{question.prompt}</h2>
-            <div className="mt-5 grid gap-3" role="group" aria-label="Réponses">
-              {question.choices.map((choice, i) => {
-                const id = i as Choice;
-                const correct = id === question.answer;
-                const show = locked && (correct || id === picked);
+            <div className="mt-5 grid gap-3" role="group">
+              {question.choices.map((choice, choiceIndex) => {
+                const correct = choiceIndex === question.answer;
+                const selected = choiceIndex === picked;
+                const show = picked !== null && (correct || selected);
                 return (
                   <button
                     key={choice}
                     type="button"
-                    disabled={locked}
-                    onClick={() => choose(id)}
+                    disabled={picked !== null}
+                    onClick={() => choose(choiceIndex)}
                     className={
-                      "min-h-12 rounded-xl border px-4 text-left text-base transition-colors duration-150 " +
-                      (show && correct
-                        ? "border-navy bg-navy text-cream"
-                        : show
-                          ? "border-line bg-sand text-muted"
-                          : "border-line bg-cream hover:border-ink")
+                      show && correct
+                        ? "min-h-11 rounded-xl bg-blue px-4 py-3 text-left text-base font-semibold text-white"
+                        : show && selected
+                          ? "min-h-11 rounded-xl border-2 border-red bg-white px-4 py-3 text-left text-base text-night"
+                          : "min-h-11 rounded-xl border border-night bg-white px-4 py-3 text-left text-base text-night"
                     }
                   >
                     {choice}
@@ -94,14 +97,12 @@ function PlayPage() {
                 );
               })}
             </div>
-            {locked ? (
-              <div className="pop-in mt-5">
-                <p className="text-pretty text-muted" role="status">
-                  {picked === question.answer ? "Oui. " : "Pas celle-là. "}
-                  {question.why}
-                </p>
-                <button type="button" className={cta("wine") + " mt-4"} onClick={next}>
-                  {index + 1 === questions.length ? "Voir le lot" : "Question suivante"}
+            {picked !== null ? (
+              <div className="mt-5">
+                <p className="font-semibold">{picked === question.answer ? t.play.yes : t.play.no}</p>
+                <p className="mt-1">{question.why}</p>
+                <button type="button" className={cta("red") + " mt-5"} onClick={next}>
+                  {index + 1 === questions.length ? t.play.see : t.play.next}
                 </button>
               </div>
             ) : null}
@@ -109,25 +110,24 @@ function PlayPage() {
         ) : null}
 
         {done ? (
-          <div className="pop-in mt-8 rounded-xl bg-wine p-6 text-cream">
-            <p className="text-sm text-gold-soft">Ton score</p>
-            <p className="mt-2 font-display text-6xl tabular-nums">
-              {score}
-              <span className="text-3xl">/{questions.length}</span>
+          <div className="pop-in mt-8 rounded-xl bg-night p-6 text-white">
+            <p className="text-sm">{t.play.score}</p>
+            <p className="font-display text-6xl tabular-nums">
+              {score}/{questions.length}
             </p>
-            <p className="mt-3 text-pretty">
-              {score >= 8
-                ? "Le lot est à toi. Au comptoir : un croissant, un café, ou le bon du marché."
-                : score >= 5
-                  ? "Bien joué. Le commerçant te glisse un indice et un petit lot."
-                  : "On recommence. La chasse est faite pour s’amuser, pas pour stresser."}
+            <p className="mt-2 text-sm">{formatDay(new Date())}</p>
+            <p className={"mt-4 rounded-xl px-4 py-3 text-base font-semibold text-white " + (score >= 8 ? "bg-red" : "bg-blue")}>
+              {tone}
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <button type="button" className={cta("light")} onClick={replay}>
-                Rejouer
+              <button type="button" className={cta("red")} onClick={replay}>
+                {t.play.again}
               </button>
+              <Link to="/joueurs" className={cta("light")}>
+                {t.wallet.title}
+              </Link>
               <Link to="/evenements" className={cta("light")}>
-                D’autres événements
+                {t.play.more}
               </Link>
             </div>
           </div>

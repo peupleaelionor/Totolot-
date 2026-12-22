@@ -4,17 +4,21 @@
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Outfit", "Avenir Next", system-ui, sans-serif;
 
-  --color-ink: #122033;
-  --color-muted: #3c4c62;
-  --color-paper: #f6f1e8;
-  --color-cream: #fffaf3;
-  --color-sand: #efe4d2;
-  --color-line: #e3d5c2;
-  --color-wine: #7a2438;
-  --color-wine-deep: #5c1a2a;
-  --color-navy: #16324f;
-  --color-gold: #a8742e;
-  --color-gold-soft: #f4e6cc;
+  --color-night: #0a1033;
+  --color-ink: #0a1033;
+  --color-muted: #0a1033;
+  --color-white: #ffffff;
+  --color-paper: #ffffff;
+  --color-cream: #ffffff;
+  --color-sand: #ffffff;
+  --color-line: #0a1033;
+  --color-blue: #1f3bff;
+  --color-wine: #1f3bff;
+  --color-wine-deep: #1f3bff;
+  --color-navy: #0a1033;
+  --color-gold: #1f3bff;
+  --color-gold-soft: #ffffff;
+  --color-red: #e5173f;
 
   --radius-xl: 1.5rem;
 }
@@ -28,8 +32,8 @@
 
   body {
     font-family: var(--font-sans);
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: var(--color-white);
+    color: var(--color-night);
   }
 
   h1,
@@ -66,6 +70,31 @@
       transition-duration: 0.01ms !important;
     }
   }
+
+  html[data-motion="off"] *,
+  html[data-motion="off"] *::before,
+  html[data-motion="off"] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.map-dots {
+  background-image: radial-gradient(circle, var(--color-blue) 1.5px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+
+.map-dots-light {
+  background-image: radial-gradient(circle, var(--color-white) 1.5px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: var(--color-white);
+  font-family: var(--font-sans);
 }
 
 @keyframes rise {

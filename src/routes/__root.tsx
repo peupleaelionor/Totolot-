@@ -1,22 +1,21 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
-import appCss from "../styles.css?url";
+import { LocaleProvider } from "@/lib/i18n/locale";
 
-const APP_NAME = "Totolot";
+import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${APP_NAME} — La chasse au trésor qui réveille ta ville` },
+      { title: "Totolot — Ta ville est un trésor" },
       {
         name: "description",
-        content:
-          "Totolot est une chasse au trésor géolocalisée à Bordeaux : énigmes, trivia, et de vrais lots chez les commerçants du quartier.",
+        content: "Totolot: 10 questions, a real local prize. Bordeaux first, then events across France. Your city is the treasure.",
       },
-      { name: "theme-color", content: "#7A2438" },
+      { name: "theme-color", content: "#0A1033" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
@@ -39,7 +38,9 @@ export const Route = createRootRoute({
       <body>
         <PreviewHostBridge />
         <AuthProvider>
-          <Outlet />
+          <LocaleProvider>
+            <Outlet />
+          </LocaleProvider>
         </AuthProvider>
         <Scripts />
       </body>
