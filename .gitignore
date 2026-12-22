@@ -1,0 +1,11 @@
+node_modules
+.vercel
+dist
+screenshots
+artifacts
+.grok/*
+!.grok/app-env.json
+*.log
+.env
+.env.*
+.output
