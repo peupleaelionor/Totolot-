@@ -187,7 +187,7 @@ const fr = {
     mentionsBody:
       "Totolot est un projet porté par Kevin Bolele. Publication en préparation : pas de numéro d’immatriculation affiché tant qu’il n’est pas attribué. Contact : le formulaire du site. Hébergement du code : GitHub. Mise en ligne prévue sur Vercel.",
     privacyBody:
-      "Pas de traceur publicitaire, pas de cookie de mesure d’audience. Le site mémorise sur cet appareil la langue, les questions déjà vues, le score et les couronnes. Une demande de ville envoie seulement un jeton aléatoire et le nom de la ville, pour compter l’intérêt, sans compte. Le formulaire envoie votre nom, e-mail, ville et message pour vous répondre, et déclenche un e-mail de confirmation. Vous pouvez écrire pour demander l’effacement.",
+      "Pas de traceur publicitaire, pas de cookie de mesure d’audience. Le site mémorise sur cet appareil la langue, les questions déjà vues, le score et les couronnes. Une demande de ville envoie un jeton aléatoire et le nom de la ville. Une publication envoie ce jeton, un nom de jeu (16 signes) et le score : 3 publications par jour, 1 gain. Le formulaire envoie votre nom, e-mail, ville et message pour vous répondre, et déclenche un e-mail de confirmation. Vous pouvez écrire pour demander l’effacement.",
     rulesBody:
       "Le jeu est gratuit. Il se joue dans des lieux publics. Le lot est remis par le commerçant, sur présentation du QR, pendant ses horaires. Les enfants sont avec un adulte. Totolot peut interrompre un parcours. Les lots dépendent des stocks du partenaire. Ceci est le règlement du pilote, pas un jeu d’argent.",
   },
@@ -390,7 +390,7 @@ const en: typeof fr = {
     mentionsBody:
       "Totolot is a project led by Kevin Bolele. Publication in preparation: no registration number is shown until one exists. Contact: the site form. Code hosted on GitHub. Launch planned on Vercel.",
     privacyBody:
-      "No advertising trackers and no audience cookies. On this device the site remembers your language, the questions already seen, your score and your crowns. A town request sends only a random token and the town name, to count interest, without an account. The form sends your name, email, city and message so we can reply, and triggers a confirmation email. You can write to ask for deletion.",
+      "No advertising trackers and no audience cookies. On this device the site remembers your language, the questions already seen, your score and your crowns. A town request sends a random token and the town name. A post sends that token, a game name (16 characters) and the score: 3 posts a day, 1 gain. The form sends your name, email, city and message so we can reply, and triggers a confirmation email. You can write to ask for deletion.",
     rulesBody:
       "The game is free. It is played in public places. The prize is handed over by the shop, when the QR is shown, during opening hours. Children are with an adult. Totolot may stop a route. Prizes depend on the partner’s stock. These are the pilot rules, not a gambling game.",
   },

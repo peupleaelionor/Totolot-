@@ -38,11 +38,45 @@ export function drawQuestions(locale: Locale, count: number, category?: Category
   const picked = shuffle(pool).slice(0, count);
   for (const question of picked) seen.add(question.id);
   localStorage.setItem(SEEN_KEY, JSON.stringify([...seen].slice(-5000)));
-  return picked.map(shuffleChoices);
+  return picked.map((question) => shuffleChoices(question, Math.random));
 }
 
-function shuffleChoices(question: QuizQuestion): QuizQuestion {
-  const order = shuffle([0, 1, 2]);
+function mulberry32(seed: number) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let next = Math.imul(state ^ (state >>> 15), 1 | state);
+    next = (next + Math.imul(next ^ (next >>> 7), 61 | next)) ^ next;
+    return ((next ^ (next >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function seededShuffle<T>(items: T[], random: () => number) {
+  const next = [...items];
+  for (let index = next.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(random() * (index + 1));
+    const hold = next[index];
+    next[index] = next[swap];
+    next[swap] = hold;
+  }
+  return next;
+}
+
+export function dailyKey() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export function dailyQuestions(locale: Locale, count: number) {
+  const random = mulberry32(
+    [...dailyKey()].reduce((sum, char) => Math.imul(sum ^ char.charCodeAt(0), 16777619) >>> 0, 2166136261),
+  );
+  return seededShuffle(catalog(locale), random)
+    .slice(0, count)
+    .map((question) => shuffleChoices(question, random));
+}
+
+function shuffleChoices(question: QuizQuestion, random: () => number = Math.random): QuizQuestion {
+  const order = seededShuffle([0, 1, 2], random);
   return {
     ...question,
     choices: order.map((index) => question.choices[index]) as [string, string, string],

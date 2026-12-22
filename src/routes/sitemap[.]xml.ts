@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 const PATHS = [
   "/",
   "/jouer",
+  "/mur",
   "/villes",
   "/couronnes",
   "/evenements",

@@ -51,6 +51,37 @@ export const TOWNS: Town[] = [
   { slug: "penne", name: "Penne-d'Agenais", area: "Lot-et-Garonne" },
 ];
 
+export const WORLD: Town[] = [
+  { slug: "kyoto", name: "Kyoto", area: "Japon" },
+  { slug: "kanazawa", name: "Kanazawa", area: "Japon" },
+  { slug: "oaxaca", name: "Oaxaca", area: "Mexique" },
+  { slug: "guanajuato", name: "Guanajuato", area: "Mexique" },
+  { slug: "cusco", name: "Cusco", area: "Pérou" },
+  { slug: "valparaiso", name: "Valparaíso", area: "Chili" },
+  { slug: "chefchaouen", name: "Chefchaouen", area: "Maroc" },
+  { slug: "essaouira", name: "Essaouira", area: "Maroc" },
+  { slug: "saint-louis-senegal", name: "Saint-Louis", area: "Sénégal" },
+  { slug: "zanzibar", name: "Stone Town", area: "Tanzanie" },
+  { slug: "luang-prabang", name: "Luang Prabang", area: "Laos" },
+  { slug: "hoi-an", name: "Hoi An", area: "Vietnam" },
+  { slug: "jaipur", name: "Jaipur", area: "Inde" },
+  { slug: "udaipur", name: "Udaipur", area: "Inde" },
+  { slug: "hobart", name: "Hobart", area: "Australie" },
+  { slug: "quebec", name: "Québec", area: "Canada" },
+  { slug: "quebec-city", name: "Lévis", area: "Canada" },
+  { slug: "porto", name: "Porto", area: "Portugal" },
+  { slug: "sintra", name: "Sintra", area: "Portugal" },
+  { slug: "brukge", name: "Bruges", area: "Belgique" },
+  { slug: "ghent", name: "Gand", area: "Belgique" },
+  { slug: "lucerne", name: "Lucerne", area: "Suisse" },
+  { slug: "innsbruck", name: "Innsbruck", area: "Autriche" },
+  { slug: "krakow", name: "Cracovie", area: "Pologne" },
+  { slug: "tallinn", name: "Tallinn", area: "Estonie" },
+  { slug: "reykjavik", name: "Reykjavik", area: "Islande" },
+];
+
+export const PLACES = [...TOWNS, ...WORLD];
+
 export const STAGES = [10, 100, 1000, 10_000, 100_000] as const;
 
 export function nextStage(asks: number) {

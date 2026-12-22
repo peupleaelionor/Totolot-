@@ -1,9 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { getSql } from "@/lib/db";
-import { TOWNS } from "@/lib/quiz/towns";
+import { PLACES } from "@/lib/quiz/towns";
 
-const slugs = new Set(TOWNS.map((town) => town.slug));
+const slugs = new Set(PLACES.map((town) => town.slug));
 
 export const listTownAsks = createServerFn({ method: "GET" }).handler(async () => {
   try {

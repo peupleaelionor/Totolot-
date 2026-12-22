@@ -8,6 +8,10 @@ import { questionCount } from "@/lib/quiz/engine";
 import { CATEGORIES, type Category } from "@/lib/quiz/generate";
 
 export const Route = createFileRoute("/jouer")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    jour: search.jour === true || search.jour === "1" || search.jour === "true",
+    duel: search.duel === true || search.duel === "1" || search.duel === "true",
+  }),
   head: () => ({
     meta: [
       { title: "Totolot — Jouer" },
@@ -19,10 +23,12 @@ export const Route = createFileRoute("/jouer")({
 
 function PlayPage() {
   const { locale, t } = useI18n();
+  const { jour, duel } = Route.useSearch();
   const text = quizCopy[locale];
-  const [mode, setMode] = useState<"solo" | "battle" | null>(null);
+  const [mode, setMode] = useState<"solo" | "battle" | null>(jour ? "solo" : duel ? "battle" : null);
   const [category, setCategory] = useState<Category | undefined>(undefined);
-  const [live, setLive] = useState(false);
+  const [daily, setDaily] = useState(jour);
+  const [live, setLive] = useState(jour);
 
   return (
     <SiteShell>
@@ -59,11 +65,15 @@ function PlayPage() {
           </div>
         ) : mode ? (
           <Match
-            key={`${mode}-${category ?? "mix"}`}
+            key={`${mode}-${category ?? "mix"}-${daily ? "jour" : "libre"}`}
             locale={locale}
             mode={mode}
             category={category}
-            onExit={() => setLive(false)}
+            daily={daily}
+            onExit={() => {
+              setLive(false);
+              setDaily(false);
+            }}
           />
         ) : null}
       </div>

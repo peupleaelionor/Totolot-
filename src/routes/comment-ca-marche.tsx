@@ -29,7 +29,7 @@ function HowPage() {
       </ol>
       <div className="mx-auto w-full max-w-6xl px-5 py-10 md:px-8">
         <QuizFrames />
-        <Link to="/jouer" className={cta("red") + " mt-8"}>
+        <Link to="/jouer" search={{ jour: false, duel: false }} className={cta("red") + " mt-8"}>
           {t.home.play}
         </Link>
       </div>

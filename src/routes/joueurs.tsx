@@ -51,7 +51,7 @@ function WalletPage() {
           {open ? t.wallet.open : t.wallet.locked}
         </p>
         <p>{t.wallet.need}</p>
-        <Link to="/jouer" className={cta("red")}>
+        <Link to="/jouer" search={{ jour: false, duel: false }} className={cta("red")}>
           {t.home.play}
         </Link>
       </div>

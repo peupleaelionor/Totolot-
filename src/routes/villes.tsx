@@ -1,32 +1,28 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { PageIntro, SiteShell, cta } from "@/components/site/shell";
 import { useI18n } from "@/lib/i18n/locale";
 import { quizCopy } from "@/lib/quiz/copy";
-import { STAGES, TOWNS, nextStage, stageIndex } from "@/lib/quiz/towns";
+import { STAGES, TOWNS, WORLD, nextStage, stageIndex } from "@/lib/quiz/towns";
+import { voterToken } from "@/lib/quiz/voter";
 import { askTown, listTownAsks } from "@/lib/towns.functions";
 
 export const Route = createFileRoute("/villes")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    axe: search.axe === "monde" ? ("monde" as const) : ("france" as const),
+  }),
   head: () => ({
     meta: [
       { title: "Totolot — Villes" },
-      { name: "description", content: "Les villes s'ouvrent quand les joueurs les demandent." },
+      { name: "description", content: "Les villes s'ouvrent quand les joueurs les demandent. Puis le monde." },
     ],
   }),
   component: TownsPage,
 });
 
-function voterToken() {
-  const key = "totolot-voter";
-  const saved = localStorage.getItem(key);
-  if (saved) return saved;
-  const next = crypto.randomUUID();
-  localStorage.setItem(key, next);
-  return next;
-}
-
 function TownsPage() {
   const { locale } = useI18n();
+  const { axe } = Route.useSearch();
   const text = quizCopy[locale];
   const [asks, setAsks] = useState<Record<string, number>>({});
   const [mine, setMine] = useState<string[]>([]);
@@ -58,12 +54,20 @@ function TownsPage() {
 
   return (
     <SiteShell>
-      <PageIntro title={text.towns} lead={text.townsLead} />
-      <div className="mx-auto w-full max-w-6xl px-5 pb-16 md:px-8">
+      <PageIntro title={text.towns} lead={axe === "monde" ? text.worldLead : text.townsLead} />
+      <div className="mx-auto w-full max-w-6xl px-4 pb-16">
+        <div className="mb-4 grid grid-cols-2 gap-2">
+          <Link to="/villes" search={{ axe: "france" }} className={axe === "france" ? cta("red") : cta("ghost")}>
+            {text.france}
+          </Link>
+          <Link to="/villes" search={{ axe: "monde" }} className={axe === "monde" ? cta("red") : cta("ghost")}>
+            {text.world}
+          </Link>
+        </div>
         <p className="max-w-2xl">{text.townsNote}</p>
         {note ? <p className="mt-4 font-semibold">{note}</p> : null}
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {TOWNS.map((town) => {
+          { (axe === "monde" ? WORLD : TOWNS).map((town) => {
             const count = asks[town.slug] ?? 0;
             const stage = text.stages[stageIndex(count)];
             const goal = nextStage(count);

@@ -49,7 +49,7 @@ function CrownsPage() {
             );
           })}
         </ul>
-        <Link to="/jouer" className={cta("red") + " mt-8"}>
+        <Link to="/jouer" search={{ jour: false, duel: true }} className={cta("red") + " mt-8"}>
           {text.battle}
         </Link>
       </div>

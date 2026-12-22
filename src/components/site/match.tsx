@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { cta } from "@/components/site/shell";
 import type { Locale } from "@/lib/i18n/dictionaries";
 import { quizCopy } from "@/lib/quiz/copy";
-import { drawQuestions } from "@/lib/quiz/engine";
+import { drawQuestions, dailyQuestions } from "@/lib/quiz/engine";
+import { PublishBox } from "@/components/site/publish";
 import type { Category, QuizQuestion } from "@/lib/quiz/generate";
 import { readProfile, writeProfile } from "@/lib/quiz/profile";
 
@@ -11,7 +12,19 @@ const SECONDS = 8;
 
 type Mode = "solo" | "battle";
 
-export function Match({ locale, mode, category, onExit }: { locale: Locale; mode: Mode; category?: Category; onExit: () => void }) {
+export function Match({
+  locale,
+  mode,
+  category,
+  daily = false,
+  onExit,
+}: {
+  locale: Locale;
+  mode: Mode;
+  category?: Category;
+  daily?: boolean;
+  onExit: () => void;
+}) {
   const text = quizCopy[locale];
   const [deck, setDeck] = useState<QuizQuestion[]>([]);
   const [index, setIndex] = useState(0);
@@ -23,8 +36,20 @@ export function Match({ locale, mode, category, onExit }: { locale: Locale; mode
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    setDeck(drawQuestions(locale, ROUND, category));
-  }, [locale, category]);
+    setDeck(daily ? dailyQuestions(locale, ROUND) : drawQuestions(locale, ROUND, category));
+  }, [locale, category, daily]);
+
+  useEffect(() => {
+    if (!done) return;
+    const unlocked = mode === "solo" && score >= 5;
+    const won = mode === "battle" && score > rivalScore;
+    if (!unlocked && !won) return;
+    import("canvas-confetti")
+      .then((mod) => {
+        mod.default({ particleCount: 90, spread: 68, origin: { y: 0.72 }, colors: ["#FDC71C", "#7B0E14", "#ffffff"] });
+      })
+      .catch(() => undefined);
+  }, [done, mode, score, rivalScore]);
 
   useEffect(() => {
     if (done || deck.length === 0) return;
@@ -100,6 +125,7 @@ export function Match({ locale, mode, category, onExit }: { locale: Locale; mode
   if (done) {
     const wonBattle = score > rivalScore;
     const unlocked = mode === "solo" && score >= 5;
+    const theme = daily ? "jour" : (category ?? "mix");
     return (
       <div className="pop-in mt-8 rounded-xl bg-night p-6 text-white">
         <p className="text-sm">{text.result}</p>
@@ -114,7 +140,14 @@ export function Match({ locale, mode, category, onExit }: { locale: Locale; mode
         <p className={"mt-4 rounded-xl px-4 py-3 text-base font-semibold " + (unlocked || wonBattle ? "bg-gold text-night" : "bg-red text-white")}>
           {mode === "battle" ? (wonBattle ? text.win : text.loss) : unlocked ? text.unlocked : text.locked}
         </p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <PublishBox
+          locale={locale}
+          kind={daily ? "jour" : mode === "battle" ? "battle" : "manche"}
+          score={score}
+          total={ROUND}
+          theme={theme}
+        />
+        <div className="mt-6">
           <button type="button" className={cta("blue")} onClick={onExit}>
             {text.again}
           </button>

@@ -22,6 +22,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as JouerRouteImport } from './routes/jouer'
 import { Route as JoueursRouteImport } from './routes/joueurs'
 import { Route as MentionsRouteImport } from './routes/mentions'
+import { Route as MurRouteImport } from './routes/mur'
 import { Route as PartenairesRouteImport } from './routes/partenaires'
 import { Route as QrRouteImport } from './routes/qr'
 import { Route as ReglementRouteImport } from './routes/reglement'
@@ -96,6 +97,11 @@ const MentionsRoute = MentionsRouteImport.update({
   path: '/mentions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MurRoute = MurRouteImport.update({
+  id: '/mur',
+  path: '/mur',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PartenairesRoute = PartenairesRouteImport.update({
   id: '/partenaires',
   path: '/partenaires',
@@ -151,6 +157,7 @@ export interface FileRoutesByFullPath {
   '/jouer': typeof JouerRoute
   '/joueurs': typeof JoueursRoute
   '/mentions': typeof MentionsRoute
+  '/mur': typeof MurRoute
   '/partenaires': typeof PartenairesRoute
   '/qr': typeof QrRoute
   '/reglement': typeof ReglementRoute
@@ -174,6 +181,7 @@ export interface FileRoutesByTo {
   '/jouer': typeof JouerRoute
   '/joueurs': typeof JoueursRoute
   '/mentions': typeof MentionsRoute
+  '/mur': typeof MurRoute
   '/partenaires': typeof PartenairesRoute
   '/qr': typeof QrRoute
   '/reglement': typeof ReglementRoute
@@ -198,6 +206,7 @@ export interface FileRoutesById {
   '/jouer': typeof JouerRoute
   '/joueurs': typeof JoueursRoute
   '/mentions': typeof MentionsRoute
+  '/mur': typeof MurRoute
   '/partenaires': typeof PartenairesRoute
   '/qr': typeof QrRoute
   '/reglement': typeof ReglementRoute
@@ -223,6 +232,7 @@ export interface FileRouteTypes {
     | '/jouer'
     | '/joueurs'
     | '/mentions'
+    | '/mur'
     | '/partenaires'
     | '/qr'
     | '/reglement'
@@ -246,6 +256,7 @@ export interface FileRouteTypes {
     | '/jouer'
     | '/joueurs'
     | '/mentions'
+    | '/mur'
     | '/partenaires'
     | '/qr'
     | '/reglement'
@@ -269,6 +280,7 @@ export interface FileRouteTypes {
     | '/jouer'
     | '/joueurs'
     | '/mentions'
+    | '/mur'
     | '/partenaires'
     | '/qr'
     | '/reglement'
@@ -293,6 +305,7 @@ export interface RootRouteChildren {
   JouerRoute: typeof JouerRoute
   JoueursRoute: typeof JoueursRoute
   MentionsRoute: typeof MentionsRoute
+  MurRoute: typeof MurRoute
   PartenairesRoute: typeof PartenairesRoute
   QrRoute: typeof QrRoute
   ReglementRoute: typeof ReglementRoute
@@ -396,6 +409,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MentionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mur': {
+      id: '/mur'
+      path: '/mur'
+      fullPath: '/mur'
+      preLoaderRoute: typeof MurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/partenaires': {
       id: '/partenaires'
       path: '/partenaires'
@@ -469,6 +489,7 @@ const rootRouteChildren: RootRouteChildren = {
   JouerRoute: JouerRoute,
   JoueursRoute: JoueursRoute,
   MentionsRoute: MentionsRoute,
+  MurRoute: MurRoute,
   PartenairesRoute: PartenairesRoute,
   QrRoute: QrRoute,
   ReglementRoute: ReglementRoute,
