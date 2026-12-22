@@ -12,10 +12,11 @@ export function QrDemo() {
   useEffect(() => {
     let live = true;
     void import("qrcode").then(async (QR) => {
+      const dark = getComputedStyle(document.documentElement).getPropertyValue("--color-night").trim() || "#3c1020";
       const markup = await QR.toString(TOKEN, {
         type: "svg",
         margin: 1,
-        color: { dark: "#0A1033", light: "#FFFFFF" },
+        color: { dark, light: "#FFFFFF" },
       });
       if (live) setSvg(markup);
     });

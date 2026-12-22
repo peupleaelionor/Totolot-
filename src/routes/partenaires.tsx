@@ -33,11 +33,13 @@ function OfferPage() {
           <p className="mt-4 text-lg">
             {t.offer.durationLabel} · {PILOT_DAYS} {t.offer.days}
           </p>
-          <p className="mt-1">{PILOT_LOTS} lots</p>
+          <p className="mt-1">
+            {PILOT_LOTS} {t.offer.lots}
+          </p>
           <h2 className="mt-8 font-display text-2xl">{t.offer.includes}</h2>
           <ul className="mt-4 grid gap-3">
             {t.offer.items.map((item) => (
-              <li key={item} className="rounded-xl bg-blue px-4 py-3 text-white">
+              <li key={item} className="rounded-xl bg-gold px-4 py-3 text-night">
                 {item}
               </li>
             ))}

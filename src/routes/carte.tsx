@@ -23,7 +23,7 @@ function MapPage() {
         <ul className="mt-6 grid gap-2 sm:grid-cols-2">
           {t.pins.map((pin) => (
             <li key={pin.name} className="flex items-center gap-3 rounded-xl border border-night px-4 py-3">
-              <span className={"size-3 rounded-full " + (pin.reward ? "bg-red" : "bg-blue")} aria-hidden />
+              <span className={"size-3 rounded-full border border-night " + (pin.reward ? "bg-gold" : "bg-night")} aria-hidden />
               <span>{pin.name}</span>
             </li>
           ))}

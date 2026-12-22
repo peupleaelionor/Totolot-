@@ -20,13 +20,15 @@ export function CityMap() {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 19,
       }).addTo(view);
+      const styles = getComputedStyle(document.documentElement);
+      const reward = styles.getPropertyValue("--color-gold").trim() || "#e4c27a";
+      const place = styles.getPropertyValue("--color-night").trim() || "#3c1020";
       for (const pin of t.pins) {
-        const color = pin.reward ? "#E5173F" : "#1F3BFF";
         L.circleMarker([pin.lat, pin.lng], {
           radius: pin.reward ? 11 : 8,
           color: "#ffffff",
           weight: 2,
-          fillColor: color,
+          fillColor: pin.reward ? reward : place,
           fillOpacity: 1,
         })
           .addTo(view)

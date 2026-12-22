@@ -4,21 +4,21 @@
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Outfit", "Avenir Next", system-ui, sans-serif;
 
-  --color-night: #0a1033;
-  --color-ink: #0a1033;
-  --color-muted: #0a1033;
+  --color-night: #3c1020;
+  --color-ink: #3c1020;
+  --color-muted: #5c3142;
   --color-white: #ffffff;
   --color-paper: #ffffff;
-  --color-cream: #ffffff;
-  --color-sand: #ffffff;
-  --color-line: #0a1033;
-  --color-blue: #1f3bff;
-  --color-wine: #1f3bff;
-  --color-wine-deep: #1f3bff;
-  --color-navy: #0a1033;
-  --color-gold: #1f3bff;
-  --color-gold-soft: #ffffff;
-  --color-red: #e5173f;
+  --color-cream: #fffdf8;
+  --color-sand: #fffdf8;
+  --color-line: #e4c27a;
+  --color-blue: #6b2438;
+  --color-wine: #6b2438;
+  --color-wine-deep: #3c1020;
+  --color-navy: #3c1020;
+  --color-gold: #e4c27a;
+  --color-gold-soft: #f8edd4;
+  --color-red: #3c1020;
 
   --radius-xl: 1.5rem;
 }
@@ -81,7 +81,7 @@
 }
 
 .map-dots {
-  background-image: radial-gradient(circle, var(--color-blue) 1.5px, transparent 1.6px);
+  background-image: radial-gradient(circle, var(--color-gold) 1.5px, transparent 1.6px);
   background-size: 22px 22px;
 }
 

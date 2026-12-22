@@ -15,7 +15,7 @@ export const Route = createRootRoute({
         name: "description",
         content: "Totolot: 10 questions, a real local prize. Bordeaux first, then events across France. Your city is the treasure.",
       },
-      { name: "theme-color", content: "#0A1033" },
+      { name: "theme-color", content: "#3C1020" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
