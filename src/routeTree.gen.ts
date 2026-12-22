@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AProposRouteImport } from './routes/a-propos'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as CarteRouteImport } from './routes/carte'
 import { Route as CommentCaMarcheRouteImport } from './routes/comment-ca-marche'
 import { Route as CommerceRouteImport } from './routes/commerce'
@@ -30,6 +31,7 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SecuriteRouteImport } from './routes/securite'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TableauRouteImport } from './routes/tableau'
+import { Route as ValiderRouteImport } from './routes/valider'
 import { Route as VillesRouteImport } from './routes/villes'
 
 const IndexRoute = IndexRouteImport.update({
@@ -40,6 +42,11 @@ const IndexRoute = IndexRouteImport.update({
 const AProposRoute = AProposRouteImport.update({
   id: '/a-propos',
   path: '/a-propos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CarteRoute = CarteRouteImport.update({
@@ -137,6 +144,11 @@ const TableauRoute = TableauRouteImport.update({
   path: '/tableau',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ValiderRoute = ValiderRouteImport.update({
+  id: '/valider',
+  path: '/valider',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VillesRoute = VillesRouteImport.update({
   id: '/villes',
   path: '/villes',
@@ -146,6 +158,7 @@ const VillesRoute = VillesRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
+  '/app': typeof AppRoute
   '/carte': typeof CarteRoute
   '/comment-ca-marche': typeof CommentCaMarcheRoute
   '/commerce': typeof CommerceRoute
@@ -165,11 +178,13 @@ export interface FileRoutesByFullPath {
   '/securite': typeof SecuriteRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tableau': typeof TableauRoute
+  '/valider': typeof ValiderRoute
   '/villes': typeof VillesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
+  '/app': typeof AppRoute
   '/carte': typeof CarteRoute
   '/comment-ca-marche': typeof CommentCaMarcheRoute
   '/commerce': typeof CommerceRoute
@@ -189,12 +204,14 @@ export interface FileRoutesByTo {
   '/securite': typeof SecuriteRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tableau': typeof TableauRoute
+  '/valider': typeof ValiderRoute
   '/villes': typeof VillesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
+  '/app': typeof AppRoute
   '/carte': typeof CarteRoute
   '/comment-ca-marche': typeof CommentCaMarcheRoute
   '/commerce': typeof CommerceRoute
@@ -214,6 +231,7 @@ export interface FileRoutesById {
   '/securite': typeof SecuriteRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tableau': typeof TableauRoute
+  '/valider': typeof ValiderRoute
   '/villes': typeof VillesRoute
 }
 export interface FileRouteTypes {
@@ -221,6 +239,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/a-propos'
+    | '/app'
     | '/carte'
     | '/comment-ca-marche'
     | '/commerce'
@@ -240,11 +259,13 @@ export interface FileRouteTypes {
     | '/securite'
     | '/sitemap.xml'
     | '/tableau'
+    | '/valider'
     | '/villes'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/a-propos'
+    | '/app'
     | '/carte'
     | '/comment-ca-marche'
     | '/commerce'
@@ -264,11 +285,13 @@ export interface FileRouteTypes {
     | '/securite'
     | '/sitemap.xml'
     | '/tableau'
+    | '/valider'
     | '/villes'
   id:
     | '__root__'
     | '/'
     | '/a-propos'
+    | '/app'
     | '/carte'
     | '/comment-ca-marche'
     | '/commerce'
@@ -288,12 +311,14 @@ export interface FileRouteTypes {
     | '/securite'
     | '/sitemap.xml'
     | '/tableau'
+    | '/valider'
     | '/villes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AProposRoute: typeof AProposRoute
+  AppRoute: typeof AppRoute
   CarteRoute: typeof CarteRoute
   CommentCaMarcheRoute: typeof CommentCaMarcheRoute
   CommerceRoute: typeof CommerceRoute
@@ -313,6 +338,7 @@ export interface RootRouteChildren {
   SecuriteRoute: typeof SecuriteRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TableauRoute: typeof TableauRoute
+  ValiderRoute: typeof ValiderRoute
   VillesRoute: typeof VillesRoute
 }
 
@@ -330,6 +356,13 @@ declare module '@tanstack/react-router' {
       path: '/a-propos'
       fullPath: '/a-propos'
       preLoaderRoute: typeof AProposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/carte': {
@@ -465,6 +498,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TableauRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/valider': {
+      id: '/valider'
+      path: '/valider'
+      fullPath: '/valider'
+      preLoaderRoute: typeof ValiderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/villes': {
       id: '/villes'
       path: '/villes'
@@ -478,6 +518,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AProposRoute: AProposRoute,
+  AppRoute: AppRoute,
   CarteRoute: CarteRoute,
   CommentCaMarcheRoute: CommentCaMarcheRoute,
   CommerceRoute: CommerceRoute,
@@ -497,6 +538,7 @@ const rootRouteChildren: RootRouteChildren = {
   SecuriteRoute: SecuriteRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TableauRoute: TableauRoute,
+  ValiderRoute: ValiderRoute,
   VillesRoute: VillesRoute,
 }
 export const routeTree = rootRouteImport

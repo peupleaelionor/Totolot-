@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Crown, MapPin, MessagesSquare, Pause, Play, Swords } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { appCopy } from "@/lib/app/copy";
 import { quizCopy } from "@/lib/quiz/copy";
 import { useI18n } from "@/lib/i18n/locale";
 import { cn } from "@/lib/cn";
@@ -120,11 +121,12 @@ function Header() {
 function Dock() {
   const { t, locale } = useI18n();
   const game = quizCopy[locale];
+  const hunt = appCopy[locale];
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const items = [
+    { to: "/app" as const, label: hunt.map, icon: MapPin },
     { to: "/jouer" as const, label: t.nav.play, icon: Swords },
     { to: "/mur" as const, label: game.wall, icon: MessagesSquare },
-    { to: "/villes" as const, label: game.towns, icon: MapPin },
     { to: "/couronnes" as const, label: game.crowns, icon: Crown },
   ];
   return (
