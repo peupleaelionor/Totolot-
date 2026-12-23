@@ -4,6 +4,7 @@ export type Profile = {
   crowns: Partial<Record<Category, number>>;
   battles: number;
   battleWins: number;
+  xp: number;
 };
 
 const KEY = "totolot-profile";
@@ -16,9 +17,10 @@ export function readProfile(): Profile {
       crowns: raw.crowns ?? {},
       battles: raw.battles ?? 0,
       battleWins: raw.battleWins ?? 0,
+      xp: raw.xp ?? 0,
     };
   } catch {
-    return { crowns: {}, battles: 0, battleWins: 0 };
+    return { crowns: {}, battles: 0, battleWins: 0, xp: 0 };
   }
 }
 

@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n/dictionaries";
+import { qquizzBank } from "./qquizz-bank";
 
 export type Category = "sommets" | "vitesse" | "dates" | "monde" | "sciences" | "sport" | "cuisine" | "musique";
 
@@ -6,9 +7,10 @@ export type QuizQuestion = {
   id: string;
   category: Category;
   prompt: string;
-  choices: [string, string, string];
-  answer: 0 | 1 | 2;
+  choices: string[];
+  answer: number;
   why: string;
+  difficulty?: "facile" | "moyen" | "difficile";
 };
 
 type Labeled = { fr: string; en: string; value: number; key: string };
@@ -341,7 +343,7 @@ const cache = new Map<Locale, QuizQuestion[]>();
 export function catalog(locale: Locale) {
   const hit = cache.get(locale);
   if (hit) return hit;
-  const built = buildCatalog(locale);
+  const built = locale === "fr" ? buildCatalog(locale).concat(qquizzBank) : buildCatalog(locale);
   cache.set(locale, built);
   return built;
 }

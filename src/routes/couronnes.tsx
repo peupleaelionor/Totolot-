@@ -5,6 +5,7 @@ import { useI18n } from "@/lib/i18n/locale";
 import { quizCopy } from "@/lib/quiz/copy";
 import { CATEGORIES } from "@/lib/quiz/generate";
 import { championCategories, crownCount, readProfile, type Profile } from "@/lib/quiz/profile";
+import { leagueName } from "@/lib/quiz/score";
 
 export const Route = createFileRoute("/couronnes")({
   head: () => ({
@@ -37,6 +38,9 @@ function CrownsPage() {
         </p>
         <p className="mt-4 text-lg tabular-nums">
           {crowns} · {profile?.battleWins ?? 0}/{profile?.battles ?? 0}
+        </p>
+        <p className="mt-2 text-base font-semibold">
+          {leagueName(profile?.xp ?? 0, locale)} · {profile?.xp ?? 0}
         </p>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORIES.map((category) => {

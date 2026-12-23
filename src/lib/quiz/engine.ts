@@ -76,10 +76,13 @@ export function dailyQuestions(locale: Locale, count: number) {
 }
 
 function shuffleChoices(question: QuizQuestion, random: () => number = Math.random): QuizQuestion {
-  const order = seededShuffle([0, 1, 2], random);
+  const order = seededShuffle(
+    question.choices.map((_, index) => index),
+    random,
+  );
   return {
     ...question,
-    choices: order.map((index) => question.choices[index]) as [string, string, string],
-    answer: order.indexOf(question.answer) as 0 | 1 | 2,
+    choices: order.map((index) => question.choices[index]),
+    answer: order.indexOf(question.answer),
   };
 }

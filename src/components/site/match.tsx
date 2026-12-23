@@ -6,6 +6,7 @@ import { drawQuestions, dailyQuestions } from "@/lib/quiz/engine";
 import { PublishBox } from "@/components/site/publish";
 import type { Category, QuizQuestion } from "@/lib/quiz/generate";
 import { readProfile, writeProfile } from "@/lib/quiz/profile";
+import { answerPoints, leagueName } from "@/lib/quiz/score";
 
 const ROUND = 7;
 const SECONDS = 8;
@@ -30,6 +31,9 @@ export function Match({
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
+  const [points, setPoints] = useState(0);
+  const [combo, setCombo] = useState(0);
+  const [lastPoints, setLastPoints] = useState(0);
   const [rivalScore, setRivalScore] = useState(0);
   const [left, setLeft] = useState(SECONDS);
   const [rivalHit, setRivalHit] = useState<boolean | null>(null);
@@ -83,24 +87,33 @@ export function Match({
   function choose(choice: number) {
     if (picked !== null || !question) return;
     setPicked(choice);
-    if (choice === question.answer) setScore((value) => value + 1);
+    if (choice === question.answer) {
+      const gained = answerPoints(question.difficulty, left, combo + 1);
+      setCombo((value) => value + 1);
+      setLastPoints(gained);
+      setPoints((value) => value + gained);
+      setScore((value) => value + 1);
+      return;
+    }
+    setCombo(0);
+    setLastPoints(0);
   }
 
-  function finish(finalScore: number, finalRival: number) {
-    if (mode === "battle") {
-      const profile = readProfile();
-      const key = category ?? "monde";
-      const won = finalScore > finalRival;
-      writeProfile({
-        ...profile,
-        battles: profile.battles + 1,
-        battleWins: profile.battleWins + (won ? 1 : 0),
-        crowns: {
-          ...profile.crowns,
-          [key]: (profile.crowns[key] ?? 0) + (won ? 1 : 0),
-        },
-      });
-    } else if (finalScore >= 5) {
+  function finish(finalScore: number, finalRival: number, finalPoints: number) {
+    const profile = readProfile();
+    const key = category ?? "monde";
+    const won = mode === "battle" && finalScore > finalRival;
+    writeProfile({
+      ...profile,
+      xp: profile.xp + finalPoints,
+      battles: mode === "battle" ? profile.battles + 1 : profile.battles,
+      battleWins: mode === "battle" ? profile.battleWins + (won ? 1 : 0) : profile.battleWins,
+      crowns:
+        mode === "battle"
+          ? { ...profile.crowns, [key]: (profile.crowns[key] ?? 0) + (won ? 1 : 0) }
+          : profile.crowns,
+    });
+    if (mode === "solo" && finalScore >= 5) {
       localStorage.setItem("totolot-score", JSON.stringify({ score: finalScore, total: ROUND, at: Date.now() }));
     }
     setDone(true);
@@ -108,10 +121,11 @@ export function Match({
 
   function next() {
     if (!question) return;
+    if (picked !== question.answer) setCombo(0);
     const upcoming = index + 1;
     const rivalNow = rivalScore;
     if (upcoming >= deck.length) {
-      finish(score, rivalNow);
+      finish(score, rivalNow, points);
       return;
     }
     setPicked(null);
@@ -131,6 +145,9 @@ export function Match({
         <p className="text-sm">{text.result}</p>
         <p className="font-display text-6xl tabular-nums">
           {score}/{ROUND}
+        </p>
+        <p className="mt-2 tabular-nums">
+          {points} · {leagueName(readProfile().xp, locale)}
         </p>
         {mode === "battle" ? (
           <p className="mt-2">
@@ -203,8 +220,11 @@ export function Match({
       </div>
       {showWhy ? (
         <div className="mt-5">
-          <p className="font-semibold">{picked === -1 ? text.timeout : correct ? text.yes : text.no}</p>
-          <p className="mt-1">{question.why}</p>
+          <p className="font-semibold">
+            {picked === -1 ? text.timeout : correct ? text.yes : text.no}
+            {lastPoints > 0 ? <span className="ml-2 tabular-nums text-red">+{lastPoints}</span> : null}
+          </p>
+          {question.why ? <p className="mt-1">{question.why}</p> : null}
           <button type="button" className={cta("red") + " mt-5"} onClick={next}>
             {text.next}
           </button>
