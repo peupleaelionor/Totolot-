@@ -6,18 +6,18 @@ const KEY = "totolot-first-day";
 const slides = [
   {
     image: "/onboarding/nuit.jpg",
-    title: "L’aventure est partout.",
-    text: "Un lieu. Une question. Un fragment, même si le coffre est loin.",
+    title: "Tu regardes. Tu réponds.",
+    text: "Cinq villes pour commencer. Une question à chaque fois. Si c’est juste, tu gardes l’info.",
   },
   {
     image: "/onboarding/journal.jpg",
-    title: "Le journal reste à vous.",
-    text: "Rien n’est publié. La photo, s’il y en a une, ne quitte pas cet appareil.",
+    title: "Autour, il y a encore plus.",
+    text: "Chaque ville a ses quartiers et ses voisines. Ça reste dans ton journal, sur cet appareil.",
   },
   {
     image: "/chests/open.jpg",
-    title: "Bordeaux ouvre le chemin.",
-    text: "Quatre étapes. Le coffre ne s’ouvre qu’aux Quinconces.",
+    title: "Bordeaux en premier.",
+    text: "La statue tout en haut casse ses chaînes. Le coffre, lui, ne s’ouvre qu’aux Quinconces.",
   },
 ];
 

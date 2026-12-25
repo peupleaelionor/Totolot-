@@ -6,6 +6,7 @@ import { EditionShell } from "@/components/edition/shell";
 import { chestSrc } from "@/lib/edition/art";
 import { editionTreasures, type EditionTreasure } from "@/lib/edition/catalog";
 import { stepsFor } from "@/lib/edition/adventure";
+import { dossierOf } from "@/lib/edition/places";
 import { readAdventure, readEdition } from "@/lib/edition/progress";
 
 export function TreasureCard({ treasure }: { treasure: EditionTreasure }) {
@@ -39,7 +40,7 @@ export function TreasureCard({ treasure }: { treasure: EditionTreasure }) {
           <ArrowUpRight size={14} />
         </p>
         <h3>{treasure.title}</h3>
-        <p className="region-name">{treasure.region}</p>
+        <p className="region-name">{dossierOf(treasure.id)?.hook}</p>
         <div className="card-bottom">
           <span>{steps} étapes</span>
           <span>{found ? "Dans la collection" : started ? "Récit commencé" : "À découvrir"}</span>
@@ -63,32 +64,32 @@ export function Explore() {
       <FirstDay />
       <section className="intro-row">
         <div>
-          <p className="eyebrow">Pour les âmes curieuses</p>
+          <p className="eyebrow">Cinq villes pour commencer</p>
           <h1>
-            Le monde est votre
+            Ta ville est
             <br />
-            <em>terrain d’aventure.</em>
+            un terrain de jeu.
           </h1>
-          <p>Des lieux qui inspirent. Des énigmes qui captivent. Des trésors qui n’attendent que vous.</p>
+          <p>Une question. Une bonne réponse. Ensuite, tout ce qu’il y a autour.</p>
         </div>
       </section>
       <section className="hero-feature">
         <div className="hero-copy">
           <span className="edition-pill">
             <span />
-            L’édition France
+            France
           </span>
           <h2>
-            Chaque lieu cache
+            Regarde d’abord.
             <br />
-            une <em>histoire.</em>
+            Réponds ensuite.
           </h2>
-          <p>Ouvrez les yeux. Suivez votre instinct. Votre prochain trésor est plus proche que vous ne le pensez.</p>
+          <p>Bordeaux ouvre le chemin. Les quatre autres villes sont déjà jouables.</p>
           <Link className="gold-button" to="/treasure/$id" params={{ id: "bordeaux" }}>
-            Partir à l’aventure <ArrowRight size={16} />
+            Commencer à Bordeaux <ArrowRight size={16} />
           </Link>
           <span className="hero-hint">
-            <ShieldCheck size={13} /> Une aventure, à votre rythme
+            <ShieldCheck size={13} /> Ça se lit à 10 ans comme à 40.
           </span>
         </div>
         <div className="hero-chest">
@@ -97,24 +98,24 @@ export function Explore() {
       </section>
       <section className="expedition-progress" aria-label="Progression">
         <div>
-          <p className="eyebrow">Votre expédition</p>
+          <p className="eyebrow">Ta partie</p>
           <strong>
-            {found} / {editionTreasures.length} trésors
+            {found} / {editionTreasures.length} coffres
           </strong>
         </div>
         <div className="expedition-steps">
-          <span>01 · Explorer</span>
-          <span>02 · Résoudre</span>
-          <span>03 · Collectionner</span>
+          <span>01 · Voir</span>
+          <span>02 · Répondre</span>
+          <span>03 · Garder</span>
         </div>
         <progress value={found} max={editionTreasures.length} />
       </section>
       <section className="explore-section">
         <div className="section-title">
           <div>
-            <p className="eyebrow">Votre prochaine découverte</p>
+            <p className="eyebrow">Les cinq villes</p>
             <h2>
-              Les trésors de France <span>{editionTreasures.length}</span>
+              Choisis par où tu commences <span>{editionTreasures.length}</span>
             </h2>
           </div>
           <Link to="/map" className="text-link">
@@ -127,7 +128,7 @@ export function Explore() {
           ))}
         </div>
       </section>
-      <p className="demo-notice">Édition découverte. Cinq énigmes, sans coffre sur place.</p>
+      <p className="demo-notice">Pas de lot sur place pour l’instant. Les infos, elles, sont vraies.</p>
     </EditionShell>
   );
 }

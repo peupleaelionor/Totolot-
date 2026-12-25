@@ -21,23 +21,23 @@ export const pinColor: Record<EditionTreasure["rarity"], string> = {
 
 export const letters: Record<string, { sign: string; body: string }> = {
   bordeaux: {
-    sign: "L’esprit de Bordeaux",
-    body: "Vous avez levé les yeux jusqu’aux chaînes brisées. La ville ne donne pas de médaille. Elle laisse ce silence, une fois la place traversée. Revenez quand la lumière aura changé.",
+    sign: "Bordeaux",
+    body: "Tu as nommé la statue du haut. C’est la Liberté, et elle casse ses chaînes. La suite est autour de la place : le fleuve, les Chartrons, la rive droite.",
   },
   paris: {
-    sign: "L’esprit de Paris",
-    body: "L’île tient parce que le fleuve accepte de la contourner. Vous avez nommé ce fleuve. La ville s’en souvient mieux que vous.",
+    sign: "Paris",
+    body: "Le fleuve qui fait le tour de l’île, c’est la Seine. Notre-Dame est sur cette île. L’île d’à côté s’appelle Saint-Louis.",
   },
   lyon: {
-    sign: "L’esprit de Lyon",
-    body: "Une traboule n’est pas un raccourci. C’est une confiance : on pousse une porte, et la rue suivante existe. Vous l’avez nommée.",
+    sign: "Lyon",
+    body: "Le passage qui traverse les immeubles s’appelle une traboule. Il y en a dans le Vieux-Lyon et sur la Croix-Rousse. Deux fleuves se rejoignent plus au sud.",
   },
   marseille: {
-    sign: "L’esprit de Marseille",
-    body: "La Bonne Mère ne regarde pas les quais pour les surveiller. Elle les attend. Vous avez su qui veillait.",
+    sign: "Marseille",
+    body: "La Bonne Mère veille sur le port. La statue dorée est en haut de la colline. En bas : le Vieux-Port, le Panier, la mer.",
   },
   strasbourg: {
-    sign: "L’esprit de Strasbourg",
-    body: "Le bois des colombages n’est pas un décor. C’est la maison qui montre ses os. Vous les avez reconnus.",
+    sign: "Strasbourg",
+    body: "Les colombages, c’est le bois visible des maisons. Ici, les tanneurs faisaient sécher les peaux. Les Ponts Couverts n’ont plus de toit, mais le nom est resté.",
   },
 };
