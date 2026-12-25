@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as AppRouteImport } from './routes/app'
+import { Route as AtelierRouteImport } from './routes/atelier'
 import { Route as CarteRouteImport } from './routes/carte'
 import { Route as CommentCaMarcheRouteImport } from './routes/comment-ca-marche'
 import { Route as CommerceRouteImport } from './routes/commerce'
@@ -22,17 +23,22 @@ import { Route as EvenementsRouteImport } from './routes/evenements'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as JouerRouteImport } from './routes/jouer'
 import { Route as JoueursRouteImport } from './routes/joueurs'
+import { Route as JournalRouteImport } from './routes/journal'
+import { Route as MapRouteImport } from './routes/map'
 import { Route as MentionsRouteImport } from './routes/mentions'
 import { Route as MurRouteImport } from './routes/mur'
 import { Route as PartenairesRouteImport } from './routes/partenaires'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as QrRouteImport } from './routes/qr'
 import { Route as ReglementRouteImport } from './routes/reglement'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SecuriteRouteImport } from './routes/securite'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TableauRouteImport } from './routes/tableau'
+import { Route as TreasuresRouteImport } from './routes/treasures'
 import { Route as ValiderRouteImport } from './routes/valider'
 import { Route as VillesRouteImport } from './routes/villes'
+import { Route as TreasureIdRouteImport } from './routes/treasure.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,6 +53,11 @@ const AProposRoute = AProposRouteImport.update({
 const AppRoute = AppRouteImport.update({
   id: '/app',
   path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtelierRoute = AtelierRouteImport.update({
+  id: '/atelier',
+  path: '/atelier',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CarteRoute = CarteRouteImport.update({
@@ -99,6 +110,16 @@ const JoueursRoute = JoueursRouteImport.update({
   path: '/joueurs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JournalRoute = JournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MentionsRoute = MentionsRouteImport.update({
   id: '/mentions',
   path: '/mentions',
@@ -112,6 +133,11 @@ const MurRoute = MurRouteImport.update({
 const PartenairesRoute = PartenairesRouteImport.update({
   id: '/partenaires',
   path: '/partenaires',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QrRoute = QrRouteImport.update({
@@ -144,6 +170,11 @@ const TableauRoute = TableauRouteImport.update({
   path: '/tableau',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TreasuresRoute = TreasuresRouteImport.update({
+  id: '/treasures',
+  path: '/treasures',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ValiderRoute = ValiderRouteImport.update({
   id: '/valider',
   path: '/valider',
@@ -154,11 +185,17 @@ const VillesRoute = VillesRouteImport.update({
   path: '/villes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TreasureIdRoute = TreasureIdRouteImport.update({
+  id: '/treasure/$id',
+  path: '/treasure/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/app': typeof AppRoute
+  '/atelier': typeof AtelierRoute
   '/carte': typeof CarteRoute
   '/comment-ca-marche': typeof CommentCaMarcheRoute
   '/commerce': typeof CommerceRoute
@@ -169,22 +206,28 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/jouer': typeof JouerRoute
   '/joueurs': typeof JoueursRoute
+  '/journal': typeof JournalRoute
+  '/map': typeof MapRoute
   '/mentions': typeof MentionsRoute
   '/mur': typeof MurRoute
   '/partenaires': typeof PartenairesRoute
+  '/profile': typeof ProfileRoute
   '/qr': typeof QrRoute
   '/reglement': typeof ReglementRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/securite': typeof SecuriteRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tableau': typeof TableauRoute
+  '/treasures': typeof TreasuresRoute
   '/valider': typeof ValiderRoute
   '/villes': typeof VillesRoute
+  '/treasure/$id': typeof TreasureIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/app': typeof AppRoute
+  '/atelier': typeof AtelierRoute
   '/carte': typeof CarteRoute
   '/comment-ca-marche': typeof CommentCaMarcheRoute
   '/commerce': typeof CommerceRoute
@@ -195,23 +238,29 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/jouer': typeof JouerRoute
   '/joueurs': typeof JoueursRoute
+  '/journal': typeof JournalRoute
+  '/map': typeof MapRoute
   '/mentions': typeof MentionsRoute
   '/mur': typeof MurRoute
   '/partenaires': typeof PartenairesRoute
+  '/profile': typeof ProfileRoute
   '/qr': typeof QrRoute
   '/reglement': typeof ReglementRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/securite': typeof SecuriteRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tableau': typeof TableauRoute
+  '/treasures': typeof TreasuresRoute
   '/valider': typeof ValiderRoute
   '/villes': typeof VillesRoute
+  '/treasure/$id': typeof TreasureIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/app': typeof AppRoute
+  '/atelier': typeof AtelierRoute
   '/carte': typeof CarteRoute
   '/comment-ca-marche': typeof CommentCaMarcheRoute
   '/commerce': typeof CommerceRoute
@@ -222,17 +271,22 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/jouer': typeof JouerRoute
   '/joueurs': typeof JoueursRoute
+  '/journal': typeof JournalRoute
+  '/map': typeof MapRoute
   '/mentions': typeof MentionsRoute
   '/mur': typeof MurRoute
   '/partenaires': typeof PartenairesRoute
+  '/profile': typeof ProfileRoute
   '/qr': typeof QrRoute
   '/reglement': typeof ReglementRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/securite': typeof SecuriteRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tableau': typeof TableauRoute
+  '/treasures': typeof TreasuresRoute
   '/valider': typeof ValiderRoute
   '/villes': typeof VillesRoute
+  '/treasure/$id': typeof TreasureIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -240,6 +294,7 @@ export interface FileRouteTypes {
     | '/'
     | '/a-propos'
     | '/app'
+    | '/atelier'
     | '/carte'
     | '/comment-ca-marche'
     | '/commerce'
@@ -250,22 +305,28 @@ export interface FileRouteTypes {
     | '/faq'
     | '/jouer'
     | '/joueurs'
+    | '/journal'
+    | '/map'
     | '/mentions'
     | '/mur'
     | '/partenaires'
+    | '/profile'
     | '/qr'
     | '/reglement'
     | '/robots.txt'
     | '/securite'
     | '/sitemap.xml'
     | '/tableau'
+    | '/treasures'
     | '/valider'
     | '/villes'
+    | '/treasure/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/a-propos'
     | '/app'
+    | '/atelier'
     | '/carte'
     | '/comment-ca-marche'
     | '/commerce'
@@ -276,22 +337,28 @@ export interface FileRouteTypes {
     | '/faq'
     | '/jouer'
     | '/joueurs'
+    | '/journal'
+    | '/map'
     | '/mentions'
     | '/mur'
     | '/partenaires'
+    | '/profile'
     | '/qr'
     | '/reglement'
     | '/robots.txt'
     | '/securite'
     | '/sitemap.xml'
     | '/tableau'
+    | '/treasures'
     | '/valider'
     | '/villes'
+    | '/treasure/$id'
   id:
     | '__root__'
     | '/'
     | '/a-propos'
     | '/app'
+    | '/atelier'
     | '/carte'
     | '/comment-ca-marche'
     | '/commerce'
@@ -302,23 +369,29 @@ export interface FileRouteTypes {
     | '/faq'
     | '/jouer'
     | '/joueurs'
+    | '/journal'
+    | '/map'
     | '/mentions'
     | '/mur'
     | '/partenaires'
+    | '/profile'
     | '/qr'
     | '/reglement'
     | '/robots.txt'
     | '/securite'
     | '/sitemap.xml'
     | '/tableau'
+    | '/treasures'
     | '/valider'
     | '/villes'
+    | '/treasure/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AProposRoute: typeof AProposRoute
   AppRoute: typeof AppRoute
+  AtelierRoute: typeof AtelierRoute
   CarteRoute: typeof CarteRoute
   CommentCaMarcheRoute: typeof CommentCaMarcheRoute
   CommerceRoute: typeof CommerceRoute
@@ -329,17 +402,22 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   JouerRoute: typeof JouerRoute
   JoueursRoute: typeof JoueursRoute
+  JournalRoute: typeof JournalRoute
+  MapRoute: typeof MapRoute
   MentionsRoute: typeof MentionsRoute
   MurRoute: typeof MurRoute
   PartenairesRoute: typeof PartenairesRoute
+  ProfileRoute: typeof ProfileRoute
   QrRoute: typeof QrRoute
   ReglementRoute: typeof ReglementRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SecuriteRoute: typeof SecuriteRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TableauRoute: typeof TableauRoute
+  TreasuresRoute: typeof TreasuresRoute
   ValiderRoute: typeof ValiderRoute
   VillesRoute: typeof VillesRoute
+  TreasureIdRoute: typeof TreasureIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -363,6 +441,13 @@ declare module '@tanstack/react-router' {
       path: '/app'
       fullPath: '/app'
       preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atelier': {
+      id: '/atelier'
+      path: '/atelier'
+      fullPath: '/atelier'
+      preLoaderRoute: typeof AtelierRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/carte': {
@@ -435,6 +520,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JoueursRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journal': {
+      id: '/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mentions': {
       id: '/mentions'
       path: '/mentions'
@@ -454,6 +553,13 @@ declare module '@tanstack/react-router' {
       path: '/partenaires'
       fullPath: '/partenaires'
       preLoaderRoute: typeof PartenairesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/qr': {
@@ -498,6 +604,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TableauRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/treasures': {
+      id: '/treasures'
+      path: '/treasures'
+      fullPath: '/treasures'
+      preLoaderRoute: typeof TreasuresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/valider': {
       id: '/valider'
       path: '/valider'
@@ -512,6 +625,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VillesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/treasure/$id': {
+      id: '/treasure/$id'
+      path: '/treasure/$id'
+      fullPath: '/treasure/$id'
+      preLoaderRoute: typeof TreasureIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -519,6 +639,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AProposRoute: AProposRoute,
   AppRoute: AppRoute,
+  AtelierRoute: AtelierRoute,
   CarteRoute: CarteRoute,
   CommentCaMarcheRoute: CommentCaMarcheRoute,
   CommerceRoute: CommerceRoute,
@@ -529,17 +650,22 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   JouerRoute: JouerRoute,
   JoueursRoute: JoueursRoute,
+  JournalRoute: JournalRoute,
+  MapRoute: MapRoute,
   MentionsRoute: MentionsRoute,
   MurRoute: MurRoute,
   PartenairesRoute: PartenairesRoute,
+  ProfileRoute: ProfileRoute,
   QrRoute: QrRoute,
   ReglementRoute: ReglementRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SecuriteRoute: SecuriteRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TableauRoute: TableauRoute,
+  TreasuresRoute: TreasuresRoute,
   ValiderRoute: ValiderRoute,
   VillesRoute: VillesRoute,
+  TreasureIdRoute: TreasureIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

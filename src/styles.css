@@ -182,3 +182,261 @@
 @utility pop-in {
   animation: pop-in 420ms cubic-bezier(0.2, 0, 0, 1) both;
 }
+
+.edition {
+  min-height: 100dvh;
+  background: #07111a;
+  color: #f4e7c8;
+  padding: 1.1rem 1.1rem 6.5rem;
+}
+
+.edition-header,
+.edition-row,
+.edition-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.edition-brand {
+  color: inherit;
+  text-decoration: none;
+}
+
+.edition-brand strong {
+  display: block;
+  letter-spacing: 0.18em;
+  font-size: 0.85rem;
+}
+
+.edition-brand small,
+.edition-streak span,
+.edition-note,
+.edition-lead,
+.edition-card p,
+.edition-status {
+  color: #cbbd9a;
+}
+
+.edition-mark {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid #f4e7c8;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 6px #07111a, inset 0 0 0 7px #d6b25e;
+}
+
+.edition-streak {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.edition-hero,
+.edition-progress,
+.edition-card,
+.edition-success,
+.edition-journal li,
+.edition-stats,
+.edition-list button {
+  border: 1px solid rgba(244, 231, 200, 0.28);
+  border-radius: 1.2rem;
+}
+
+.edition-hero,
+.edition-progress,
+.edition-success {
+  margin-top: 1.4rem;
+  padding: 1.2rem;
+}
+
+.edition h1,
+.edition-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 8vw, 4.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.edition h1 em {
+  font-style: italic;
+  color: #f4e7c8;
+}
+
+.edition-eyebrow {
+  margin: 1.2rem 0 0.4rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: #d6b25e;
+}
+
+.edition-gold,
+.edition-answers button,
+.edition-filters a,
+.edition-nav a,
+.edition-links a,
+.edition-list button,
+.edition-hint,
+.edition-back {
+  font: inherit;
+  color: inherit;
+}
+
+.edition-gold {
+  display: inline-flex;
+  margin-top: 1rem;
+  background: #f4e7c8;
+  color: #07111a;
+  border-radius: 999px;
+  padding: 0.85rem 1.2rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.edition-gold:disabled {
+  opacity: 0.45;
+}
+
+.edition-grid,
+.edition-journal,
+.edition-links,
+.edition-list,
+.edition-answers {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.edition-card,
+.edition-journal li,
+.edition-list button,
+.edition-answers button,
+.edition-links a {
+  display: block;
+  padding: 1rem;
+  background: transparent;
+  text-align: left;
+  text-decoration: none;
+}
+
+.edition-card h3,
+.edition-journal h2 {
+  margin: 0.35rem 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+
+.edition-rarity,
+.edition-city {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+}
+
+.edition-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.edition-filters a,
+.edition-filters input,
+.edition-answers button {
+  border: 1px solid rgba(244, 231, 200, 0.4);
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  background: transparent;
+}
+
+.edition-filters .is-on,
+.edition-answers .is-on,
+.edition-nav .is-active {
+  background: #f4e7c8;
+  color: #07111a;
+}
+
+.edition-filters input {
+  color: #f4e7c8;
+  border-radius: 0.8rem;
+  min-width: 12rem;
+}
+
+.edition-map {
+  height: 320px;
+  margin-top: 1rem;
+  border-radius: 1.2rem;
+  overflow: hidden;
+}
+
+.edition-note {
+  margin: 1.4rem 0 0;
+  font-size: 0.9rem;
+}
+
+.edition-note a,
+.edition-row a,
+.edition-journal a,
+.edition-back {
+  color: #f4e7c8;
+}
+
+.edition-nav {
+  position: fixed;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #101820;
+  border: 1px solid rgba(244, 231, 200, 0.25);
+  border-radius: 1.2rem;
+  padding: 0.35rem;
+  z-index: 20;
+}
+
+.edition-nav a {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  padding: 0.4rem 0;
+  font-size: 0.68rem;
+  text-decoration: none;
+  border-radius: 0.9rem;
+}
+
+.edition-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 1rem;
+}
+
+.edition-stats p {
+  margin: 0;
+  padding: 1rem;
+}
+
+.edition-stats strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+}
+
+.edition-feedback {
+  color: #ffb4a8;
+}
+
+.edition-empty,
+.edition-souvenir {
+  color: #cbbd9a;
+}
+
+.edition progress {
+  width: 100%;
+  height: 0.35rem;
+  accent-color: #d6b25e;
+}
+
