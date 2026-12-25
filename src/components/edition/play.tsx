@@ -3,7 +3,8 @@ import { ArrowLeft, ArrowRight, Check, Lightbulb, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 import { distanceMeters, stepsFor, type AdventureStep } from "@/lib/edition/adventure";
 import { chestFilmSrc, chestSrc, letters, openChestSrc } from "@/lib/edition/art";
-import type { EditionTreasure } from "@/lib/edition/catalog";
+import { type EditionTreasure } from "@/lib/edition/catalog";
+import { resumeTarget, stepNames } from "@/lib/edition/path";
 import { writeChronicle } from "@/lib/edition/chronicle";
 import { choiceMatches } from "@/lib/edition/seal";
 import { answerEdition } from "@/lib/edition.functions";
@@ -96,36 +97,38 @@ export function AdventurePlay({ treasure }: { treasure: EditionTreasure }) {
   }
 
   if (opened || save.rank || !step) {
+    const next = resumeTarget();
     return (
       <section className="success-panel">
         <video className="chest-film" src={chestFilmSrc} poster={openChestSrc} autoPlay muted playsInline />
         <p className="eyebrow">Coffre ouvert</p>
-        <h1>{save.rank ?? treasure.title}</h1>
-        <p className="success-city">{treasure.city}</p>
-        <div className="discovery-story">
-          <p className="eyebrow">{save.journal?.titre ?? treasure.place}</p>
-          <p>{save.journal?.corps ?? lastFragment ?? treasure.story}</p>
-          {save.journal ? <p className="eyebrow">{save.journal.citationFinale}</p> : null}
-        </div>
-        {letters[treasure.id] ? (
-          <div className="discovery-story">
-            <p>{letters[treasure.id].body}</p>
-            <p className="eyebrow">{letters[treasure.id].sign}</p>
-          </div>
-        ) : null}
-        <Link to="/journal" className="gold-button">
-          Lire le journal <ArrowRight size={16} />
-        </Link>
+        <h1>{treasure.city}</h1>
+        <p>{save.rank ?? treasure.title}</p>
+        <p>{letters[treasure.id]?.body ?? lastFragment}</p>
+        {next && next.id !== treasure.id ? (
+          <Link to="/treasure/$id" params={{ id: next.id }} className="gold-button">
+            Ville suivante <ArrowRight size={16} />
+          </Link>
+        ) : (
+          <Link to="/journal" className="gold-button">
+            Voir le journal <ArrowRight size={16} />
+          </Link>
+        )}
       </section>
     );
   }
 
   return (
     <div className="detail-content">
-      <p className="eyebrow">
-        Étape {save.step + 1} / {steps.length}
-      </p>
-      <h1>{treasure.title}</h1>
+      <ol className="step-rail" aria-label="Parcours">
+        {stepNames.map((name, index) => (
+          <li key={name} className={index === save.step ? "is-now" : index < save.step ? "is-done" : ""}>
+            <span>{index + 1}</span>
+            {name}
+          </li>
+        ))}
+      </ol>
+      <h1>{treasure.city}</h1>
       {step.kind === "observe" ? (
         <>
           <div className="question-card">
@@ -152,7 +155,7 @@ export function AdventurePlay({ treasure }: { treasure: EditionTreasure }) {
             ))}
           </div>
           <button type="button" className="gold-button unlock-button" disabled={choice === null || pending} onClick={() => answer(step)}>
-            {pending ? "Vérification…" : "Garder le fragment"} <ArrowRight size={16} />
+            {pending ? "Vérification…" : "Valider"} <ArrowRight size={16} />
           </button>
           <div className="riddle-hint">
             <button type="button" className="text-link" onClick={() => setHint((value) => !value)}>
@@ -168,7 +171,7 @@ export function AdventurePlay({ treasure }: { treasure: EditionTreasure }) {
             <h2>{step.prompt}</h2>
           </div>
           <button type="button" className="gold-button unlock-button" disabled={pending} onClick={() => approach(step)}>
-            {pending ? "Lecture du lieu…" : "Je suis au monument"} <ArrowRight size={16} />
+            {pending ? "Lecture du lieu…" : "Je suis ici"} <ArrowRight size={16} />
           </button>
         </>
       ) : null}
@@ -231,7 +234,6 @@ export function AdventurePlay({ treasure }: { treasure: EditionTreasure }) {
           {note}
         </p>
       ) : null}
-      {save.fragments.length > 0 ? <p className="quiz-hint">Un fragment est déjà dans le journal. Vous pouvez partir et revenir.</p> : null}
     </div>
   );
 }

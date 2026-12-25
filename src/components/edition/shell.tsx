@@ -1,6 +1,8 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Compass, Flame, Map, Package, UserRound } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { editionTreasures } from "@/lib/edition/catalog";
+import { resumeTarget } from "@/lib/edition/path";
 import { editionStreak, readEdition } from "@/lib/edition/progress";
 
 const nav = [
@@ -42,9 +44,14 @@ export function Brand() {
 export function EditionShell({ children }: { children: ReactNode }) {
   const path = useRouterState({ select: (state) => state.location.pathname });
   const [streak, setStreak] = useState(0);
+  const [now, setNow] = useState<string | null>(null);
 
   useEffect(() => {
-    const sync = () => setStreak(editionStreak(readEdition().dates));
+    const sync = () => {
+      setStreak(editionStreak(readEdition().dates));
+      const target = resumeTarget();
+      setNow(target ? target.id : null);
+    };
     sync();
     window.addEventListener("totolot-edition", sync);
     if (import.meta.env.PROD && "serviceWorker" in navigator) {
@@ -71,6 +78,11 @@ export function EditionShell({ children }: { children: ReactNode }) {
             </Link>
           </div>
         </header>
+        {now && !path.startsWith(`/treasure/${now}`) ? (
+          <Link to="/treasure/$id" params={{ id: now }} className="now-bar">
+            Continuer · {editionTreasures.find((item) => item.id === now)?.city}
+          </Link>
+        ) : null}
         <main>{children}</main>
       </div>
       <nav className="bottom-nav" aria-label="Navigation">

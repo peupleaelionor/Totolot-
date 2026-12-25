@@ -6,6 +6,7 @@ import { EditionShell } from "@/components/edition/shell";
 import { chestSrc } from "@/lib/edition/art";
 import { editionTreasures, type EditionTreasure } from "@/lib/edition/catalog";
 import { stepsFor } from "@/lib/edition/adventure";
+import { resumeTarget } from "@/lib/edition/path";
 import { dossierOf } from "@/lib/edition/places";
 import { readAdventure, readEdition } from "@/lib/edition/progress";
 
@@ -52,8 +53,15 @@ export function TreasureCard({ treasure }: { treasure: EditionTreasure }) {
 
 export function Explore() {
   const [found, setFound] = useState(0);
+  const [opened, setOpened] = useState<string[]>([]);
+  const [current, setCurrent] = useState<string | null>(null);
   useEffect(() => {
-    const sync = () => setFound(readEdition().ids.length);
+    const sync = () => {
+      const ids = readEdition().ids;
+      setFound(ids.length);
+      setOpened(ids);
+      setCurrent(resumeTarget()?.id ?? null);
+    };
     sync();
     window.addEventListener("totolot-edition", sync);
     return () => window.removeEventListener("totolot-edition", sync);
@@ -110,6 +118,20 @@ export function Explore() {
         </div>
         <progress value={found} max={editionTreasures.length} />
       </section>
+      <ol className="path-strip" aria-label="Ordre des villes">
+        {editionTreasures.map((treasure, index) => {
+          const done = opened.includes(treasure.id);
+          const currentStop = current === treasure.id;
+          return (
+            <li key={treasure.id}>
+              <Link to="/treasure/$id" params={{ id: treasure.id }} className={done ? "is-done" : currentStop ? "is-now" : ""}>
+                <span>{index + 1}</span>
+                {treasure.city}
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
       <section className="explore-section">
         <div className="section-title">
           <div>
