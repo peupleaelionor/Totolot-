@@ -43,6 +43,12 @@ function ProfilePage() {
       <Link to="/atelier" className="text-link">
         La manche et les lots
       </Link>
+      <Link to="/passeport" className="text-link">
+        Passeport
+      </Link>
+      <Link to="/duel" className="text-link">
+        Duel d’observation
+      </Link>
       <Link to="/maitre" className="text-link">
         Atelier des énigmes
       </Link>

@@ -77,3 +77,12 @@ Hors ligne, une fois l’application ouverte, la bonne réponse se vérifie par 
 
 On ne passe pas à Next.js. Le socle déjà en ligne fait le même travail, et une réécriture n’ajoute pas une aventure.
 
+## Passeport et duel
+
+La France reste le seul pays jouable. Le passeport (`/passeport`) range le reste par continent, pays, ville : Europe de l’Ouest, Afrique (Maroc, Sénégal, Côte d’Ivoire, Afrique du Sud, Égypte), Amériques (Québec d’abord). Aucune énigme n’est inventée pour ces villes. Gorée est marquée mémoire : ce n’est pas un jeu. Un tampon apparaît quand un coffre du pays est ouvert. Le cadre du passeport et du duel se lit en français, anglais, espagnol et portugais. Les phrases de lieu restent en français tant qu’elles n’ont pas été relues.
+
+Le duel (`/duel`) est asynchrone, sur une énigme déjà écrite. Les deux joueurs reçoivent le fragment, juste ou non. Si les deux ont juste, c’est une égalité. On ne départage pas à la vitesse. Le code vit dans la table `duels`.
+
+L’or est `#C9A227`. Le rouge sombre ne sert qu’au tampon, au pin déjà découvert, et au bord du bouton.
+
+

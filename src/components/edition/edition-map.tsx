@@ -5,9 +5,11 @@ import { pinColor } from "@/lib/edition/art";
 
 export function EditionMap({
   treasures,
+  found = [],
   onSelect,
 }: {
   treasures: EditionTreasure[];
+  found?: string[];
   onSelect: (id: string) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
@@ -27,12 +29,13 @@ export function EditionMap({
         attribution: "&copy; OpenStreetMap",
       }).addTo(view);
       for (const treasure of treasures) {
+        const seen = found.includes(treasure.id);
         const marker = L.circleMarker([treasure.latitude, treasure.longitude], {
           radius: treasure.rarity === "Légendaire" ? 11 : 8,
-          color: "#07111a",
+          color: seen ? "#8a1f24" : "#07080b",
           weight: 2,
           fillColor: pinColor[treasure.rarity],
-          fillOpacity: 1,
+          fillOpacity: seen ? 1 : 0.45,
         }).addTo(view);
         marker.on("click", () => onSelectRef.current(treasure.id));
         marker.bindTooltip(treasure.city);
@@ -44,7 +47,7 @@ export function EditionMap({
       cancelled = true;
       map?.remove();
     };
-  }, [treasures]);
+  }, [treasures, found]);
 
   return <div ref={host} className="google-map" />;
 }

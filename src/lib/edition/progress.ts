@@ -91,6 +91,18 @@ export function editionStreak(dates: string[]) {
   return count;
 }
 
+export function keepTrace(id: string, text: string) {
+  const current = readEdition();
+  const previous = current.adventures[id] ?? { step: 0, fragments: [] };
+  if (previous.fragments.some((fragment) => fragment.text === text)) return previous;
+  const next = {
+    ...previous,
+    fragments: [...previous.fragments, { text, at: new Date().toISOString() }],
+  };
+  write({ ...current, adventures: { ...current.adventures, [id]: next } });
+  return next;
+}
+
 export function playerRank(progress: EditionProgress) {
   return progress.adventures.bordeaux?.rank ?? Object.values(progress.adventures).find((item) => item.rank)?.rank ?? "Âme curieuse";
 }

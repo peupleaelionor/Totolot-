@@ -452,3 +452,15 @@
 .edition .riddle-form,.edition .riddle-drafts{display:grid;gap:12px;margin-top:16px}
 .edition .riddle-form input,.edition .riddle-form textarea,.edition .riddle-form select{display:block;width:100%;margin-top:6px;background:transparent;color:inherit;border:1px solid var(--border);border-radius:8px;padding:10px}
 .edition .riddle-drafts pre{white-space:pre-wrap;font-size:11px;color:var(--muted-foreground)}
+.edition{--primary:#C9A227;--foreground:#f3ead7;--background:#07080b;--gold-light:#e8d48a;--gold-dark:#8a1f24}
+.edition .gold-button{background:linear-gradient(110deg,#e8d48a,#C9A227 70%,#8a1f24);color:#140c08}
+.edition .lang-switch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.edition .lang-switch button{border:1px solid var(--border);background:transparent;color:inherit;border-radius:999px;padding:6px 10px;font-size:11px}
+.edition .lang-switch .is-on{background:#C9A227;color:#140c08}
+.edition .passport-block{margin-top:22px}
+.edition .passport-block h2{font-size:28px}
+.edition .passport-country{border-top:1px solid var(--border);padding:12px 0}
+.edition .passport-country ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+.edition .passport-country a,.edition .passport-country li p{display:flex;justify-content:space-between;gap:12px}
+.edition .passport-country small{display:block;color:var(--muted-foreground);margin-top:4px}
+.edition .stamp{color:#8a1f24;letter-spacing:.12em;font-size:10px}

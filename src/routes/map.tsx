@@ -1,7 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { EditionMap } from "@/components/edition/edition-map";
 import { EditionShell } from "@/components/edition/shell";
 import { editionTreasures } from "@/lib/edition/catalog";
+import { readEdition } from "@/lib/edition/progress";
 
 export const Route = createFileRoute("/map")({
   head: () => ({
@@ -12,6 +14,10 @@ export const Route = createFileRoute("/map")({
 
 function MapPage() {
   const navigate = useNavigate();
+  const [found, setFound] = useState<string[]>([]);
+  useEffect(() => {
+    setFound(readEdition().ids);
+  }, []);
   return (
     <EditionShell>
       <div className="page-heading">
@@ -21,7 +27,7 @@ function MapPage() {
       </div>
       <div className="full-map">
         <div className="map-container">
-          <EditionMap treasures={editionTreasures} onSelect={(id) => navigate({ to: "/treasure/$id", params: { id } })} />
+          <EditionMap treasures={editionTreasures} found={found} onSelect={(id) => navigate({ to: "/treasure/$id", params: { id } })} />
         </div>
       </div>
       <div className="map-treasure-list">

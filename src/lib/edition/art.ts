@@ -14,9 +14,9 @@ export const openChestSrc = "/chests/open.jpg";
 export const chestFilmSrc = "/chests/ouverture.mp4";
 
 export const pinColor: Record<EditionTreasure["rarity"], string> = {
-  Rare: "#c4a574",
-  Épique: "#e4c56a",
-  Légendaire: "#fff1c4",
+  Rare: "#C9A227",
+  Épique: "#f3ead7",
+  Légendaire: "#8a1f24",
 };
 
 export const letters: Record<string, { sign: string; body: string }> = {

@@ -19,6 +19,7 @@ import { Route as CommerceRouteImport } from './routes/commerce'
 import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CouronnesRouteImport } from './routes/couronnes'
+import { Route as DuelRouteImport } from './routes/duel'
 import { Route as EvenementsRouteImport } from './routes/evenements'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as JouerRouteImport } from './routes/jouer'
@@ -29,6 +30,7 @@ import { Route as MapRouteImport } from './routes/map'
 import { Route as MentionsRouteImport } from './routes/mentions'
 import { Route as MurRouteImport } from './routes/mur'
 import { Route as PartenairesRouteImport } from './routes/partenaires'
+import { Route as PasseportRouteImport } from './routes/passeport'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as QrRouteImport } from './routes/qr'
 import { Route as ReglementRouteImport } from './routes/reglement'
@@ -91,6 +93,11 @@ const CouronnesRoute = CouronnesRouteImport.update({
   path: '/couronnes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DuelRoute = DuelRouteImport.update({
+  id: '/duel',
+  path: '/duel',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EvenementsRoute = EvenementsRouteImport.update({
   id: '/evenements',
   path: '/evenements',
@@ -139,6 +146,11 @@ const MurRoute = MurRouteImport.update({
 const PartenairesRoute = PartenairesRouteImport.update({
   id: '/partenaires',
   path: '/partenaires',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PasseportRoute = PasseportRouteImport.update({
+  id: '/passeport',
+  path: '/passeport',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProfileRoute = ProfileRouteImport.update({
@@ -208,6 +220,7 @@ export interface FileRoutesByFullPath {
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
   '/couronnes': typeof CouronnesRoute
+  '/duel': typeof DuelRoute
   '/evenements': typeof EvenementsRoute
   '/faq': typeof FaqRoute
   '/jouer': typeof JouerRoute
@@ -218,6 +231,7 @@ export interface FileRoutesByFullPath {
   '/mentions': typeof MentionsRoute
   '/mur': typeof MurRoute
   '/partenaires': typeof PartenairesRoute
+  '/passeport': typeof PasseportRoute
   '/profile': typeof ProfileRoute
   '/qr': typeof QrRoute
   '/reglement': typeof ReglementRoute
@@ -241,6 +255,7 @@ export interface FileRoutesByTo {
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
   '/couronnes': typeof CouronnesRoute
+  '/duel': typeof DuelRoute
   '/evenements': typeof EvenementsRoute
   '/faq': typeof FaqRoute
   '/jouer': typeof JouerRoute
@@ -251,6 +266,7 @@ export interface FileRoutesByTo {
   '/mentions': typeof MentionsRoute
   '/mur': typeof MurRoute
   '/partenaires': typeof PartenairesRoute
+  '/passeport': typeof PasseportRoute
   '/profile': typeof ProfileRoute
   '/qr': typeof QrRoute
   '/reglement': typeof ReglementRoute
@@ -275,6 +291,7 @@ export interface FileRoutesById {
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
   '/couronnes': typeof CouronnesRoute
+  '/duel': typeof DuelRoute
   '/evenements': typeof EvenementsRoute
   '/faq': typeof FaqRoute
   '/jouer': typeof JouerRoute
@@ -285,6 +302,7 @@ export interface FileRoutesById {
   '/mentions': typeof MentionsRoute
   '/mur': typeof MurRoute
   '/partenaires': typeof PartenairesRoute
+  '/passeport': typeof PasseportRoute
   '/profile': typeof ProfileRoute
   '/qr': typeof QrRoute
   '/reglement': typeof ReglementRoute
@@ -310,6 +328,7 @@ export interface FileRouteTypes {
     | '/confidentialite'
     | '/contact'
     | '/couronnes'
+    | '/duel'
     | '/evenements'
     | '/faq'
     | '/jouer'
@@ -320,6 +339,7 @@ export interface FileRouteTypes {
     | '/mentions'
     | '/mur'
     | '/partenaires'
+    | '/passeport'
     | '/profile'
     | '/qr'
     | '/reglement'
@@ -343,6 +363,7 @@ export interface FileRouteTypes {
     | '/confidentialite'
     | '/contact'
     | '/couronnes'
+    | '/duel'
     | '/evenements'
     | '/faq'
     | '/jouer'
@@ -353,6 +374,7 @@ export interface FileRouteTypes {
     | '/mentions'
     | '/mur'
     | '/partenaires'
+    | '/passeport'
     | '/profile'
     | '/qr'
     | '/reglement'
@@ -376,6 +398,7 @@ export interface FileRouteTypes {
     | '/confidentialite'
     | '/contact'
     | '/couronnes'
+    | '/duel'
     | '/evenements'
     | '/faq'
     | '/jouer'
@@ -386,6 +409,7 @@ export interface FileRouteTypes {
     | '/mentions'
     | '/mur'
     | '/partenaires'
+    | '/passeport'
     | '/profile'
     | '/qr'
     | '/reglement'
@@ -410,6 +434,7 @@ export interface RootRouteChildren {
   ConfidentialiteRoute: typeof ConfidentialiteRoute
   ContactRoute: typeof ContactRoute
   CouronnesRoute: typeof CouronnesRoute
+  DuelRoute: typeof DuelRoute
   EvenementsRoute: typeof EvenementsRoute
   FaqRoute: typeof FaqRoute
   JouerRoute: typeof JouerRoute
@@ -420,6 +445,7 @@ export interface RootRouteChildren {
   MentionsRoute: typeof MentionsRoute
   MurRoute: typeof MurRoute
   PartenairesRoute: typeof PartenairesRoute
+  PasseportRoute: typeof PasseportRoute
   ProfileRoute: typeof ProfileRoute
   QrRoute: typeof QrRoute
   ReglementRoute: typeof ReglementRoute
@@ -505,6 +531,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CouronnesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/duel': {
+      id: '/duel'
+      path: '/duel'
+      fullPath: '/duel'
+      preLoaderRoute: typeof DuelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/evenements': {
       id: '/evenements'
       path: '/evenements'
@@ -573,6 +606,13 @@ declare module '@tanstack/react-router' {
       path: '/partenaires'
       fullPath: '/partenaires'
       preLoaderRoute: typeof PartenairesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/passeport': {
+      id: '/passeport'
+      path: '/passeport'
+      fullPath: '/passeport'
+      preLoaderRoute: typeof PasseportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile': {
@@ -666,6 +706,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConfidentialiteRoute: ConfidentialiteRoute,
   ContactRoute: ContactRoute,
   CouronnesRoute: CouronnesRoute,
+  DuelRoute: DuelRoute,
   EvenementsRoute: EvenementsRoute,
   FaqRoute: FaqRoute,
   JouerRoute: JouerRoute,
@@ -676,6 +717,7 @@ const rootRouteChildren: RootRouteChildren = {
   MentionsRoute: MentionsRoute,
   MurRoute: MurRoute,
   PartenairesRoute: PartenairesRoute,
+  PasseportRoute: PasseportRoute,
   ProfileRoute: ProfileRoute,
   QrRoute: QrRoute,
   ReglementRoute: ReglementRoute,
