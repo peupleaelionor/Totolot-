@@ -1,3 +1,5 @@
+import type { JournalEntry } from "@/lib/edition/chronicle";
+
 const KEY = "totolot-edition";
 
 export type FragmentNote = { text: string; at: string };
@@ -7,6 +9,7 @@ export type AdventureSave = {
   fragments: FragmentNote[];
   photo?: string;
   rank?: string;
+  journal?: JournalEntry;
 };
 
 export type EditionProgress = {
@@ -62,6 +65,12 @@ export function keepFragment(id: string, text: string, extra?: Partial<Adventure
   };
   if (nextSave.photo && nextSave.photo.length > 140000) delete nextSave.photo;
   return write({ ...current, adventures: { ...current.adventures, [id]: nextSave } }).adventures[id];
+}
+
+export function keepJournal(id: string, journal: JournalEntry) {
+  const current = readEdition();
+  const previous = current.adventures[id] ?? { step: 0, fragments: [] };
+  write({ ...current, adventures: { ...current.adventures, [id]: { ...previous, journal } } });
 }
 
 export function openChest(id: string, rank: string, finale: string) {

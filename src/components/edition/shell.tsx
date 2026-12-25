@@ -47,6 +47,9 @@ export function EditionShell({ children }: { children: ReactNode }) {
     const sync = () => setStreak(editionStreak(readEdition().dates));
     sync();
     window.addEventListener("totolot-edition", sync);
+    if (import.meta.env.PROD && "serviceWorker" in navigator) {
+      void navigator.serviceWorker.register("/totolot-sw.js").catch(() => undefined);
+    }
     return () => window.removeEventListener("totolot-edition", sync);
   }, []);
 

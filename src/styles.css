@@ -449,3 +449,6 @@
 .edition .first-day img{width:100%;height:48dvh;object-fit:cover}
 .edition .first-day-copy{padding:22px 22px 36px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .edition .first-day h1{font-size:40px}
+.edition .riddle-form,.edition .riddle-drafts{display:grid;gap:12px;margin-top:16px}
+.edition .riddle-form input,.edition .riddle-form textarea,.edition .riddle-form select{display:block;width:100%;margin-top:6px;background:transparent;color:inherit;border:1px solid var(--border);border-radius:8px;padding:10px}
+.edition .riddle-drafts pre{white-space:pre-wrap;font-size:11px;color:var(--muted-foreground)}

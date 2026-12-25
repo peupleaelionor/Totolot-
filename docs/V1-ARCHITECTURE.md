@@ -66,3 +66,14 @@ Deux personnes. Les durées incluent le contenu, pas seulement le code.
 | 4. Lancement | 2 semaines | 15 à 20 aventures relues, Bordeaux et quatre villes, mesure du retour J+1 et J+7 |
 
 Le prototype de l’étape 1 du sprint 1 est dans le site : ouvrir Bordeaux et jouer la première étape, même loin du monument.
+
+## Robots, sans back-office lourd
+
+Le maître des énigmes est sur `/maitre`. Il écrit trois variantes à partir du lieu, de la ville, de la bonne réponse et du détail vu. Il n’invente pas le monument. Les mauvaises réponses sont marquées comme à relire. Une validation humaine reste sur l’appareil.
+
+Le chroniqueur écrit le journal à l’ouverture du coffre : première personne, entre 80 et 140 mots, à partir des fragments réellement gagnés. C’est ce texte que le journal affiche.
+
+Hors ligne, une fois l’application ouverte, la bonne réponse se vérifie par un sceau dans l’appareil. En ligne, le serveur reste la référence. Le cache du service worker ne s’enregistre qu’en production, pour ne pas gêner le développement.
+
+On ne passe pas à Next.js. Le socle déjà en ligne fait le même travail, et une réécriture n’ajoute pas une aventure.
+

@@ -24,6 +24,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as JouerRouteImport } from './routes/jouer'
 import { Route as JoueursRouteImport } from './routes/joueurs'
 import { Route as JournalRouteImport } from './routes/journal'
+import { Route as MaitreRouteImport } from './routes/maitre'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as MentionsRouteImport } from './routes/mentions'
 import { Route as MurRouteImport } from './routes/mur'
@@ -113,6 +114,11 @@ const JoueursRoute = JoueursRouteImport.update({
 const JournalRoute = JournalRouteImport.update({
   id: '/journal',
   path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaitreRoute = MaitreRouteImport.update({
+  id: '/maitre',
+  path: '/maitre',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapRoute = MapRouteImport.update({
@@ -207,6 +213,7 @@ export interface FileRoutesByFullPath {
   '/jouer': typeof JouerRoute
   '/joueurs': typeof JoueursRoute
   '/journal': typeof JournalRoute
+  '/maitre': typeof MaitreRoute
   '/map': typeof MapRoute
   '/mentions': typeof MentionsRoute
   '/mur': typeof MurRoute
@@ -239,6 +246,7 @@ export interface FileRoutesByTo {
   '/jouer': typeof JouerRoute
   '/joueurs': typeof JoueursRoute
   '/journal': typeof JournalRoute
+  '/maitre': typeof MaitreRoute
   '/map': typeof MapRoute
   '/mentions': typeof MentionsRoute
   '/mur': typeof MurRoute
@@ -272,6 +280,7 @@ export interface FileRoutesById {
   '/jouer': typeof JouerRoute
   '/joueurs': typeof JoueursRoute
   '/journal': typeof JournalRoute
+  '/maitre': typeof MaitreRoute
   '/map': typeof MapRoute
   '/mentions': typeof MentionsRoute
   '/mur': typeof MurRoute
@@ -306,6 +315,7 @@ export interface FileRouteTypes {
     | '/jouer'
     | '/joueurs'
     | '/journal'
+    | '/maitre'
     | '/map'
     | '/mentions'
     | '/mur'
@@ -338,6 +348,7 @@ export interface FileRouteTypes {
     | '/jouer'
     | '/joueurs'
     | '/journal'
+    | '/maitre'
     | '/map'
     | '/mentions'
     | '/mur'
@@ -370,6 +381,7 @@ export interface FileRouteTypes {
     | '/jouer'
     | '/joueurs'
     | '/journal'
+    | '/maitre'
     | '/map'
     | '/mentions'
     | '/mur'
@@ -403,6 +415,7 @@ export interface RootRouteChildren {
   JouerRoute: typeof JouerRoute
   JoueursRoute: typeof JoueursRoute
   JournalRoute: typeof JournalRoute
+  MaitreRoute: typeof MaitreRoute
   MapRoute: typeof MapRoute
   MentionsRoute: typeof MentionsRoute
   MurRoute: typeof MurRoute
@@ -525,6 +538,13 @@ declare module '@tanstack/react-router' {
       path: '/journal'
       fullPath: '/journal'
       preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maitre': {
+      id: '/maitre'
+      path: '/maitre'
+      fullPath: '/maitre'
+      preLoaderRoute: typeof MaitreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/map': {
@@ -651,6 +671,7 @@ const rootRouteChildren: RootRouteChildren = {
   JouerRoute: JouerRoute,
   JoueursRoute: JoueursRoute,
   JournalRoute: JournalRoute,
+  MaitreRoute: MaitreRoute,
   MapRoute: MapRoute,
   MentionsRoute: MentionsRoute,
   MurRoute: MurRoute,

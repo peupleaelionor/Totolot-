@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import { distanceMeters, stepsFor, type AdventureStep } from "@/lib/edition/adventure";
 import { chestFilmSrc, chestSrc, letters, openChestSrc } from "@/lib/edition/art";
 import type { EditionTreasure } from "@/lib/edition/catalog";
+import { writeChronicle } from "@/lib/edition/chronicle";
+import { choiceMatches } from "@/lib/edition/seal";
 import { answerEdition } from "@/lib/edition.functions";
-import { keepFragment, openChest, readAdventure, readEdition, type AdventureSave } from "@/lib/edition/progress";
+import { keepFragment, keepJournal, openChest, readAdventure, readEdition, type AdventureSave } from "@/lib/edition/progress";
 
 export function AdventurePlay({ treasure }: { treasure: EditionTreasure }) {
   const steps = stepsFor(treasure);
@@ -36,8 +38,14 @@ export function AdventurePlay({ treasure }: { treasure: EditionTreasure }) {
     setPending(true);
     setNote("");
     try {
-      const result = await answerEdition({ data: { id: treasure.id, choice } });
-      if (!result.correct) {
+      let correct = false;
+      try {
+        if (navigator.onLine) correct = (await answerEdition({ data: { id: treasure.id, choice } })).correct;
+        else correct = await choiceMatches(treasure.id, choice);
+      } catch {
+        correct = await choiceMatches(treasure.id, choice);
+      }
+      if (!correct) {
         setNote("Ce n’est pas la bonne réponse.");
         return;
       }
@@ -95,7 +103,9 @@ export function AdventurePlay({ treasure }: { treasure: EditionTreasure }) {
         <h1>{save.rank ?? treasure.title}</h1>
         <p className="success-city">{treasure.city}</p>
         <div className="discovery-story">
-          <p>{lastFragment || treasure.story}</p>
+          <p className="eyebrow">{save.journal?.titre ?? treasure.place}</p>
+          <p>{save.journal?.corps ?? lastFragment ?? treasure.story}</p>
+          {save.journal ? <p className="eyebrow">{save.journal.citationFinale}</p> : null}
         </div>
         {letters[treasure.id] ? (
           <div className="discovery-story">
@@ -193,7 +203,21 @@ export function AdventurePlay({ treasure }: { treasure: EditionTreasure }) {
             type="button"
             className="gold-button unlock-button"
             onClick={() => {
+              const started = readAdventure(treasure.id).fragments[0]?.at;
               openChest(treasure.id, step.rank, step.finale);
+              const saved = readAdventure(treasure.id);
+              keepJournal(
+                treasure.id,
+                writeChronicle({
+                  aventureId: treasure.id,
+                  city: treasure.city,
+                  place: treasure.place,
+                  fragments: saved.fragments.map((fragment) => fragment.text),
+                  rank: step.rank,
+                  photo: saved.photo,
+                  startedAt: started,
+                }),
+              );
               setOpened(true);
               setSave(readAdventure(treasure.id));
             }}
