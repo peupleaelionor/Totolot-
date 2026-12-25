@@ -1,5 +1,5 @@
-import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, ArrowUpRight, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { EditionShell } from "@/components/edition/shell";
 import { editionTreasures, type EditionTreasure } from "@/lib/edition/catalog";
@@ -15,20 +15,33 @@ export function TreasureCard({ treasure }: { treasure: EditionTreasure }) {
   }, [treasure.id]);
 
   return (
-    <Link to="/treasure/$id" params={{ id: treasure.id }} className="edition-card">
-      <p className="edition-rarity">{treasure.rarity}</p>
-      <p className="edition-city">
-        <MapPin size={14} /> {treasure.city} <ArrowUpRight size={14} />
-      </p>
-      <h3>{treasure.title}</h3>
-      <p>{treasure.region}</p>
-      <p className="edition-status">{found ? "Dans votre collection" : "À découvrir"}</p>
+    <Link to="/treasure/$id" params={{ id: treasure.id }} className="treasure-card">
+      <div className="card-visual">
+        <span className={`rarity ${treasure.rarity === "Légendaire" ? "legendary" : ""}`}>
+          <Sparkles size={10} />
+          {treasure.rarity}
+        </span>
+        <img src="/chest-closed.jpg" alt="" width={300} height={200} />
+        {found ? <span className="collected-pill">Découvert</span> : null}
+      </div>
+      <div className="card-copy">
+        <p className="city-name">
+          <MapPin size={12} />
+          {treasure.city}
+          <ArrowUpRight size={14} />
+        </p>
+        <h3>{treasure.title}</h3>
+        <p className="region-name">{treasure.region}</p>
+        <div className="card-bottom">
+          <span>1 énigme</span>
+          <span>{found ? "Dans la collection" : "À découvrir"}</span>
+        </div>
+      </div>
     </Link>
   );
 }
 
-export function Explore({ q, filter }: { q: string; filter: string }) {
-  const navigate = useNavigate();
+export function Explore() {
   const [found, setFound] = useState(0);
   useEffect(() => {
     const sync = () => setFound(readEdition().ids.length);
@@ -36,59 +49,76 @@ export function Explore({ q, filter }: { q: string; filter: string }) {
     window.addEventListener("totolot-edition", sync);
     return () => window.removeEventListener("totolot-edition", sync);
   }, []);
-  const list = editionTreasures.filter(
-    (treasure) =>
-      `${treasure.city} ${treasure.region}`.toLowerCase().includes(q.toLowerCase()) &&
-      (filter !== "legendary" || treasure.rarity === "Légendaire"),
-  );
 
   return (
     <EditionShell>
-      <section className="edition-hero">
-        <p className="edition-eyebrow">Pour les âmes curieuses</p>
-        <h1>
-          Le monde est votre <em>terrain d’aventure.</em>
-        </h1>
-        <p>Des lieux qui inspirent. Des énigmes qui captivent. Des coffres qui n’attendent que vous.</p>
-        <Link to="/treasure/$id" params={{ id: "bordeaux" }} className="edition-gold">
-          Partir à l’aventure
-        </Link>
+      <section className="intro-row">
+        <div>
+          <p className="eyebrow">Pour les âmes curieuses</p>
+          <h1>
+            Le monde est votre
+            <br />
+            <em>terrain d’aventure.</em>
+          </h1>
+          <p>Des lieux qui inspirent. Des énigmes qui captivent. Des trésors qui n’attendent que vous.</p>
+        </div>
       </section>
-      <section className="edition-progress" aria-label="Progression">
-        <p>Votre expédition</p>
-        <strong>
-          {found} / {editionTreasures.length} trésors
-        </strong>
+      <section className="hero-feature">
+        <div className="hero-copy">
+          <span className="edition-pill">
+            <span />
+            L’édition France
+          </span>
+          <h2>
+            Chaque lieu cache
+            <br />
+            une <em>histoire.</em>
+          </h2>
+          <p>Ouvrez les yeux. Suivez votre instinct. Votre prochain trésor est plus proche que vous ne le pensez.</p>
+          <Link className="gold-button" to="/treasure/$id" params={{ id: "bordeaux" }}>
+            Partir à l’aventure <ArrowRight size={16} />
+          </Link>
+          <span className="hero-hint">
+            <ShieldCheck size={13} /> Une aventure, à votre rythme
+          </span>
+        </div>
+        <div className="hero-chest">
+          <img src="/chest-closed.jpg" width={600} height={400} alt="Coffre fermé" />
+        </div>
+      </section>
+      <section className="expedition-progress" aria-label="Progression">
+        <div>
+          <p className="eyebrow">Votre expédition</p>
+          <strong>
+            {found} / {editionTreasures.length} trésors
+          </strong>
+        </div>
+        <div className="expedition-steps">
+          <span>01 · Explorer</span>
+          <span>02 · Résoudre</span>
+          <span>03 · Collectionner</span>
+        </div>
         <progress value={found} max={editionTreasures.length} />
       </section>
-      <section>
-        <div className="edition-row">
-          <h2>
-            Les trésors de France <span>{editionTreasures.length}</span>
-          </h2>
-          <Link to="/map">Voir la carte</Link>
-        </div>
-        <div className="edition-filters">
-          <Link to="/" search={{ q, filter: "all" }} className={filter !== "legendary" ? "is-on" : ""}>
-            Tous
+      <section className="explore-section">
+        <div className="section-title">
+          <div>
+            <p className="eyebrow">Votre prochaine découverte</p>
+            <h2>
+              Les trésors de France <span>{editionTreasures.length}</span>
+            </h2>
+          </div>
+          <Link to="/map" className="text-link">
+            Voir la carte <ArrowUpRight size={16} />
           </Link>
-          <Link to="/" search={{ q, filter: "legendary" }} className={filter === "legendary" ? "is-on" : ""}>
-            Légendaires
-          </Link>
-          <input
-            aria-label="Rechercher une ville"
-            placeholder="Rechercher une ville"
-            value={q}
-            onChange={(event) => navigate({ to: "/", search: { q: event.target.value, filter }, replace: true })}
-          />
         </div>
-        <div className="edition-grid">
-          {list.map((treasure) => (
+        <div className="treasure-grid">
+          {editionTreasures.map((treasure) => (
             <TreasureCard key={treasure.id} treasure={treasure} />
           ))}
         </div>
-        {list.length === 0 ? <p className="edition-empty">Aucun trésor pour cette recherche.</p> : null}
       </section>
+      <p className="demo-notice">Édition découverte. Cinq énigmes, sans coffre sur place.</p>
     </EditionShell>
   );
 }

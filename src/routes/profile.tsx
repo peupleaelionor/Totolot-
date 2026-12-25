@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Flame } from "lucide-react";
 import { useEffect, useState } from "react";
 import { EditionShell } from "@/components/edition/shell";
 import { editionTreasures } from "@/lib/edition/catalog";
@@ -6,7 +7,7 @@ import { editionStreak, readEdition } from "@/lib/edition/progress";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({
-    meta: [{ title: "Totolot — Profil" }, { name: "description", content: "Votre série et la suite de l’aventure." }],
+    meta: [{ title: "Totolot — Profil" }, { name: "description", content: "Votre série." }],
   }),
   component: ProfilePage,
 });
@@ -22,23 +23,26 @@ function ProfilePage() {
 
   return (
     <EditionShell>
-      <p className="edition-eyebrow">Carnet</p>
-      <h1 className="edition-title">Explorateur</h1>
-      <div className="edition-stats">
-        <p>
-          <strong>{progress.ids.length}</strong>
-          <span>sur {editionTreasures.length}</span>
-        </p>
-        <p>
+      <div className="page-heading">
+        <p className="eyebrow">Carnet</p>
+        <h1>Explorateur</h1>
+      </div>
+      <div className="profile-top">
+        <div className="profile-streak">
+          <Flame size={18} />
           <strong>{editionStreak(progress.dates)}</strong>
-          <span>jours</span>
-        </p>
+          <span>JOURS</span>
+        </div>
+        <div className="profile-streak">
+          <strong>
+            {progress.ids.length}/{editionTreasures.length}
+          </strong>
+          <span>COFFRES</span>
+        </div>
       </div>
-      <div className="edition-links">
-        <Link to="/atelier">Manche, battles et lots</Link>
-        <Link to="/app">Carte des points</Link>
-        <Link to="/partenaires">Commerçants</Link>
-      </div>
+      <Link to="/atelier" className="text-link">
+        La manche et les lots
+      </Link>
     </EditionShell>
   );
 }

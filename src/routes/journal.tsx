@@ -6,7 +6,7 @@ import { readEdition } from "@/lib/edition/progress";
 
 export const Route = createFileRoute("/journal")({
   head: () => ({
-    meta: [{ title: "Totolot — Journal" }, { name: "description", content: "Le récit des lieux déjà découverts." }],
+    meta: [{ title: "Totolot — Journal" }, { name: "description", content: "Le récit des lieux déjà ouverts." }],
   }),
   component: JournalPage,
 });
@@ -23,23 +23,24 @@ function JournalPage() {
 
   return (
     <EditionShell>
-      <p className="edition-eyebrow">Journal</p>
-      <h1 className="edition-title">Ce que les lieux racontent</h1>
+      <div className="page-heading">
+        <p className="eyebrow">Journal</p>
+        <h1>Ce que les lieux racontent</h1>
+      </div>
       {pages.length === 0 ? (
-        <p className="edition-empty">Le journal s’écrit après la première bonne réponse.</p>
+        <p className="demo-notice">Le journal s’écrit après la première bonne réponse.</p>
       ) : (
-        <ul className="edition-journal">
-          {pages.map((treasure) => (
-            <li key={treasure.id}>
-              <p>{treasure.city}</p>
-              <h2>{treasure.title}</h2>
-              <p>{treasure.story}</p>
-              <Link to="/treasure/$id" params={{ id: treasure.id }}>
-                Revoir
-              </Link>
-            </li>
+        <div className="journal-list">
+          {pages.map((treasure, index) => (
+            <Link key={treasure.id} to="/treasure/$id" params={{ id: treasure.id }}>
+              <span className="journal-number">{String(index + 1).padStart(2, "0")}</span>
+              <span>
+                <h2>{treasure.city}</h2>
+                <p>{treasure.story}</p>
+              </span>
+            </Link>
           ))}
-        </ul>
+        </div>
       )}
     </EditionShell>
   );

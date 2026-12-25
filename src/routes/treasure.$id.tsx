@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, Check, Lightbulb, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 import { EditionShell } from "@/components/edition/shell";
 import { editionTreasures } from "@/lib/edition/catalog";
@@ -16,7 +17,7 @@ export const Route = createFileRoute("/treasure/$id")({
   }),
   component: TreasurePage,
   notFoundComponent: () => (
-    <p className="edition-empty">
+    <p className="empty-state">
       Trésor introuvable. <Link to="/">Retour</Link>
     </p>
   ),
@@ -55,49 +56,73 @@ function TreasurePage() {
 
   return (
     <EditionShell>
-      <Link to="/" className="edition-back">
-        Retour à l’exploration
-      </Link>
-      {done ? (
-        <section className="edition-success">
-          <p className="edition-eyebrow">Découvert</p>
-          <h1>{treasure.city}</h1>
-          <p>{treasure.story}</p>
-          <p className="edition-souvenir">Souvenir de visite. Ce QR n’est pas un lot.</p>
-          <Link to="/treasures" className="edition-gold">
-            Voir la collection
-          </Link>
-        </section>
-      ) : (
-        <section>
-          <p className="edition-eyebrow">{treasure.place}</p>
-          <h1 className="edition-title">{treasure.title}</h1>
-          <p className="edition-lead">{treasure.question}</p>
-          <div className="edition-answers">
-            {treasure.options.map((option, index) => (
-              <button
-                key={option}
-                type="button"
-                className={choice === index ? "is-on" : ""}
-                onClick={() => {
-                  setChoice(index);
-                  setFeedback("");
-                }}
-              >
-                <span>{"ABCD"[index]}</span>
-                {option}
+      <div className="detail-page">
+        <Link to="/" className="back-link">
+          <ArrowLeft size={16} /> Retour
+        </Link>
+        {done ? (
+          <section className="success-panel">
+            <img className="success-chest" src="/chest-closed.jpg" alt="" width={360} height={280} />
+            <h1>Trésor découvert.</h1>
+            <p className="success-city">
+              {treasure.city} · {treasure.title}
+            </p>
+            <div className="discovery-story">
+              <p className="eyebrow">{treasure.place}</p>
+              <p>{treasure.story}</p>
+            </div>
+            <Link to="/treasures" className="gold-button">
+              Voir la collection <ArrowRight size={16} />
+            </Link>
+          </section>
+        ) : (
+          <div className="detail-layout">
+            <div className="detail-art">
+              <img src="/chest-closed.jpg" alt="" width={500} height={320} />
+              <span className="detail-location">
+                <MapPin size={14} /> {treasure.city} · {treasure.region}
+              </span>
+            </div>
+            <div className="detail-content">
+              <p className="eyebrow">L’énigme</p>
+              <h1>{treasure.title}</h1>
+              <div className="question-card">
+                <h2>{treasure.question}</h2>
+                <p className="riddle-place">
+                  <MapPin size={12} /> {treasure.place}
+                </p>
+              </div>
+              <div className="answer-list">
+                {treasure.options.map((option, index) => (
+                  <button
+                    key={option}
+                    type="button"
+                    className={`answer-option ${choice === index ? "selected" : ""}`}
+                    onClick={() => {
+                      setChoice(index);
+                      setFeedback("");
+                    }}
+                  >
+                    <span>{"ABCD"[index]}</span>
+                    {option}
+                    <span className="answer-circle">{choice === index ? <Check size={12} /> : null}</span>
+                  </button>
+                ))}
+              </div>
+              {feedback ? <p className="answer-feedback">{feedback}</p> : null}
+              <button type="button" className="gold-button unlock-button" disabled={choice === null || pending} onClick={unlock}>
+                {pending ? "Vérification…" : "Ouvrir le coffre"} <ArrowRight size={16} />
               </button>
-            ))}
+              <div className="riddle-hint">
+                <button type="button" className="text-link" onClick={() => setHint((value) => !value)}>
+                  <Lightbulb size={14} /> {hint ? "Masquer l’indice" : "Un indice"}
+                </button>
+                {hint ? <p>{treasure.hint}</p> : null}
+              </div>
+            </div>
           </div>
-          {feedback ? <p className="edition-feedback">{feedback}</p> : null}
-          <button type="button" className="edition-gold" disabled={choice === null || pending} onClick={unlock}>
-            {pending ? "Vérification…" : "Ouvrir le coffre"}
-          </button>
-          <button type="button" className="edition-hint" onClick={() => setHint((value) => !value)}>
-            {hint ? treasure.hint : "Un indice"}
-          </button>
-        </section>
-      )}
+        )}
+      </div>
     </EditionShell>
   );
 }

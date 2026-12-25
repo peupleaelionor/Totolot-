@@ -1,15 +1,43 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { BookOpen, Compass, Map, Package, UserRound } from "lucide-react";
+import { Compass, Flame, Map, Package, UserRound } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { editionStreak, readEdition } from "@/lib/edition/progress";
 
 const nav = [
   { to: "/", label: "Explorer", icon: Compass },
   { to: "/map", label: "Carte", icon: Map },
-  { to: "/treasures", label: "Coffres", icon: Package },
-  { to: "/journal", label: "Journal", icon: BookOpen },
+  { to: "/treasures", label: "Coffres", icon: Package, chest: true },
+  { to: "/journal", label: "Journal", icon: CompassRoseIcon },
   { to: "/profile", label: "Profil", icon: UserRound },
 ] as const;
+
+function CompassRoseIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <circle cx="50" cy="50" r="34" stroke="currentColor" strokeWidth="3" />
+      <path d="M50 8 58 42 92 50 58 58 50 92 42 58 8 50 42 42Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function Brand() {
+  return (
+    <span className="brand">
+      <span className="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 38 46">
+          <path d="M19 2c8 0 15 6 15 15 0 11-15 27-15 27S4 28 4 17C4 8 11 2 19 2z" stroke="currentColor" fill="none" />
+        </svg>
+        <svg viewBox="0 0 24 24">
+          <path d="M4 10h16v10H4zM7 10V7a5 5 0 0 1 10 0v3" stroke="currentColor" fill="none" />
+        </svg>
+      </span>
+      <span>
+        <span className="wordmark">TOTOLOT</span>
+        <span className="brand-tagline">L’AVENTURE EST PARTOUT</span>
+      </span>
+    </span>
+  );
+}
 
 export function EditionShell({ children }: { children: ReactNode }) {
   const path = useRouterState({ select: (state) => state.location.pathname });
@@ -24,30 +52,33 @@ export function EditionShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="edition">
-      <header className="edition-header">
-        <Link to="/" className="edition-brand" aria-label="Totolot, accueil">
-          <span className="edition-mark" aria-hidden="true" />
-          <span>
-            <strong>TOTOLOT</strong>
-            <small>L’aventure est partout</small>
-          </span>
-        </Link>
-        <p className="edition-streak">
-          {streak} <span>jour{streak > 1 ? "s" : ""}</span>
-        </p>
-      </header>
-      <main className="edition-main">{children}</main>
-      <p className="edition-note">
-        Édition découverte. Cinq énigmes, sans coffre physique.{" "}
-        <Link to="/atelier">La manche et les lots</Link>
-      </p>
-      <nav className="edition-nav" aria-label="Navigation">
+      <div className="app-shell">
+        <header className="app-header">
+          <Link to="/" aria-label="Totolot, accueil">
+            <Brand />
+          </Link>
+          <div className="header-actions">
+            <span className="streak-mini">
+              <Flame size={16} />
+              {streak}
+              <span>jours</span>
+            </span>
+            <Link to="/profile" className="avatar-button" aria-label="Profil">
+              <UserRound size={16} />
+            </Link>
+          </div>
+        </header>
+        <main>{children}</main>
+      </div>
+      <nav className="bottom-nav" aria-label="Navigation">
         {nav.map((item) => {
           const Icon = item.icon;
-          const active = path === item.to;
+          const active = item.to === "/" ? path === "/" : path.startsWith(item.to);
           return (
-            <Link key={item.to} to={item.to} className={active ? "is-active" : ""}>
-              <Icon size={20} strokeWidth={1.6} />
+            <Link key={item.to} to={item.to} className={`${active ? "active" : ""} ${"chest" in item ? "treasure-nav" : ""}`}>
+              <span className="nav-icon">
+                <Icon size={22} />
+              </span>
               <span>{item.label}</span>
             </Link>
           );

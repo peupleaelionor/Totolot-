@@ -5,7 +5,7 @@ import { editionTreasures } from "@/lib/edition/catalog";
 
 export const Route = createFileRoute("/map")({
   head: () => ({
-    meta: [{ title: "Totolot — Carte" }, { name: "description", content: "Cinq chasses de démonstration en France." }],
+    meta: [{ title: "Totolot — Carte" }, { name: "description", content: "Cinq énigmes, cinq villes." }],
   }),
   component: MapPage,
 });
@@ -14,20 +14,26 @@ function MapPage() {
   const navigate = useNavigate();
   return (
     <EditionShell>
-      <p className="edition-eyebrow">France</p>
-      <h1 className="edition-title">Suivez la boussole</h1>
-      <p className="edition-lead">Un point, une énigme. Touchez une ville.</p>
-      <EditionMap treasures={editionTreasures} onSelect={(id) => navigate({ to: "/treasure/$id", params: { id } })} />
-      <ul className="edition-list">
+      <div className="page-heading">
+        <p className="eyebrow">France</p>
+        <h1>Suivez la boussole</h1>
+        <p>Un point, une énigme. Touchez une ville.</p>
+      </div>
+      <div className="full-map">
+        <div className="map-container">
+          <EditionMap treasures={editionTreasures} onSelect={(id) => navigate({ to: "/treasure/$id", params: { id } })} />
+        </div>
+      </div>
+      <div className="map-treasure-list">
         {editionTreasures.map((treasure) => (
-          <li key={treasure.id}>
-            <button type="button" onClick={() => navigate({ to: "/treasure/$id", params: { id: treasure.id } })}>
-              <strong>{treasure.city}</strong>
-              <span>{treasure.title}</span>
-            </button>
-          </li>
+          <button key={treasure.id} type="button" className="treasure-card" onClick={() => navigate({ to: "/treasure/$id", params: { id: treasure.id } })}>
+            <div className="card-copy">
+              <p className="city-name city-line">{treasure.city}</p>
+              <h3 className="title-line">{treasure.title}</h3>
+            </div>
+          </button>
         ))}
-      </ul>
+      </div>
     </EditionShell>
   );
 }

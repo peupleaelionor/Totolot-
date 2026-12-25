@@ -1,22 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { z } from "zod";
 import { Explore } from "@/components/edition/explore";
 
 export const Route = createFileRoute("/")({
-  validateSearch: z.object({
-    q: z.string().optional(),
-    filter: z.string().optional(),
-  }),
   head: () => ({
     meta: [
       { title: "Totolot — L’aventure est partout" },
-      { name: "description", content: "Explorez la France, résolvez des énigmes et collectionnez des trésors." },
+      { name: "description", content: "Cinq énigmes en France. Un coffre à la fois." },
     ],
   }),
-  component: Index,
+  component: Explore,
 });
-
-function Index() {
-  const { q, filter } = Route.useSearch();
-  return <Explore q={q ?? ""} filter={filter ?? "all"} />;
-}

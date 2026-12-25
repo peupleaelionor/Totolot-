@@ -45,5 +45,5 @@ export function EditionMap({
     };
   }, [treasures]);
 
-  return <div ref={host} className="edition-map" />;
+  return <div ref={host} className="google-map" />;
 }
