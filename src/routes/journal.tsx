@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { EditionShell } from "@/components/edition/shell";
 import { editionTreasures } from "@/lib/edition/catalog";
+import { letters } from "@/lib/edition/art";
 import { readEdition, type EditionProgress } from "@/lib/edition/progress";
 
 export const Route = createFileRoute("/journal")({
@@ -45,6 +46,12 @@ function JournalPage() {
                     <p key={fragment.at + fragment.text}>{fragment.text}</p>
                   ))}
                   {save?.photo ? <img className="journal-photo" src={save.photo} alt={`Trace de ${treasure.city}`} /> : null}
+                  {progress.ids.includes(treasure.id) && letters[treasure.id] ? (
+                    <>
+                      <p>{letters[treasure.id].body}</p>
+                      <p className="eyebrow">{letters[treasure.id].sign}</p>
+                    </>
+                  ) : null}
                 </span>
               </Link>
             );

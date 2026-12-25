@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
+import { FirstDay } from "@/components/edition/first-day";
 import { EditionShell } from "@/components/edition/shell";
+import { chestSrc } from "@/lib/edition/art";
 import { editionTreasures, type EditionTreasure } from "@/lib/edition/catalog";
 import { stepsFor } from "@/lib/edition/adventure";
 import { readAdventure, readEdition } from "@/lib/edition/progress";
@@ -27,7 +29,7 @@ export function TreasureCard({ treasure }: { treasure: EditionTreasure }) {
           <Sparkles size={10} />
           {treasure.rarity}
         </span>
-        <img src="/chest-closed.jpg" alt="" width={300} height={200} />
+        <img src={chestSrc(treasure.rarity)} alt="" width={300} height={200} />
         {found ? <span className="collected-pill">Découvert</span> : null}
       </div>
       <div className="card-copy">
@@ -58,6 +60,7 @@ export function Explore() {
 
   return (
     <EditionShell>
+      <FirstDay />
       <section className="intro-row">
         <div>
           <p className="eyebrow">Pour les âmes curieuses</p>
@@ -89,7 +92,7 @@ export function Explore() {
           </span>
         </div>
         <div className="hero-chest">
-          <img src="/chest-closed.jpg" width={600} height={400} alt="Coffre fermé" />
+          <img src={chestSrc("Légendaire")} width={600} height={400} alt="Coffre fermé" />
         </div>
       </section>
       <section className="expedition-progress" aria-label="Progression">

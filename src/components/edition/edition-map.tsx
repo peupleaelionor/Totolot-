@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
 import type { EditionTreasure } from "@/lib/edition/catalog";
+import { pinColor } from "@/lib/edition/art";
 
 export function EditionMap({
   treasures,
@@ -27,10 +28,10 @@ export function EditionMap({
       }).addTo(view);
       for (const treasure of treasures) {
         const marker = L.circleMarker([treasure.latitude, treasure.longitude], {
-          radius: 9,
+          radius: treasure.rarity === "Légendaire" ? 11 : 8,
           color: "#07111a",
           weight: 2,
-          fillColor: "#f4e7c8",
+          fillColor: pinColor[treasure.rarity],
           fillOpacity: 1,
         }).addTo(view);
         marker.on("click", () => onSelectRef.current(treasure.id));

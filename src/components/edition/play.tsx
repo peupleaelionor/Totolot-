@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, Lightbulb, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 import { distanceMeters, stepsFor, type AdventureStep } from "@/lib/edition/adventure";
+import { chestFilmSrc, chestSrc, letters, openChestSrc } from "@/lib/edition/art";
 import type { EditionTreasure } from "@/lib/edition/catalog";
 import { answerEdition } from "@/lib/edition.functions";
 import { keepFragment, openChest, readAdventure, readEdition, type AdventureSave } from "@/lib/edition/progress";
@@ -89,13 +90,19 @@ export function AdventurePlay({ treasure }: { treasure: EditionTreasure }) {
   if (opened || save.rank || !step) {
     return (
       <section className="success-panel">
-        <img className="success-chest chest-bloom" src="/chest-closed.jpg" alt="" width={360} height={280} />
+        <video className="chest-film" src={chestFilmSrc} poster={openChestSrc} autoPlay muted playsInline />
         <p className="eyebrow">Coffre ouvert</p>
         <h1>{save.rank ?? treasure.title}</h1>
         <p className="success-city">{treasure.city}</p>
         <div className="discovery-story">
           <p>{lastFragment || treasure.story}</p>
         </div>
+        {letters[treasure.id] ? (
+          <div className="discovery-story">
+            <p>{letters[treasure.id].body}</p>
+            <p className="eyebrow">{letters[treasure.id].sign}</p>
+          </div>
+        ) : null}
         <Link to="/journal" className="gold-button">
           Lire le journal <ArrowRight size={16} />
         </Link>
@@ -178,7 +185,7 @@ export function AdventurePlay({ treasure }: { treasure: EditionTreasure }) {
       ) : null}
       {step.kind === "chest" ? (
         <>
-          <img className="success-chest chest-bloom" src="/chest-closed.jpg" alt="" width={320} height={240} />
+          <img className="success-chest chest-bloom" src={chestSrc(treasure.rarity)} alt="" width={320} height={240} />
           <div className="question-card">
             <h2>Le coffre peut s’ouvrir.</h2>
           </div>
