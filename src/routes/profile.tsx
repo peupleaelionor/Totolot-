@@ -3,7 +3,7 @@ import { Flame } from "lucide-react";
 import { useEffect, useState } from "react";
 import { EditionShell } from "@/components/edition/shell";
 import { editionTreasures } from "@/lib/edition/catalog";
-import { editionStreak, readEdition } from "@/lib/edition/progress";
+import { playerRank, readEdition, editionStreak, type EditionProgress } from "@/lib/edition/progress";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/profile")({
 });
 
 function ProfilePage() {
-  const [progress, setProgress] = useState({ ids: [] as string[], dates: [] as string[] });
+  const [progress, setProgress] = useState<EditionProgress>({ ids: [], dates: [], adventures: {} });
   useEffect(() => {
     const sync = () => setProgress(readEdition());
     sync();
@@ -25,7 +25,7 @@ function ProfilePage() {
     <EditionShell>
       <div className="page-heading">
         <p className="eyebrow">Carnet</p>
-        <h1>Explorateur</h1>
+        <h1>{playerRank(progress)}</h1>
       </div>
       <div className="profile-top">
         <div className="profile-streak">

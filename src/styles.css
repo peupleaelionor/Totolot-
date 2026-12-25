@@ -442,3 +442,6 @@
 .edition .map-container .leaflet-container{height:100%;width:100%;background:#101820}
 .edition .city-line{display:block}
 .edition .title-line{display:block;margin-top:4px}
+.edition .chest-bloom{animation:treasure-reveal .6s ease-out}
+.edition .journal-photo{display:block;width:100%;max-width:220px;margin-top:10px;border-radius:10px}
+.edition label.gold-button{cursor:pointer}

@@ -3,16 +3,22 @@ import { ArrowRight, ArrowUpRight, MapPin, ShieldCheck, Sparkles } from "lucide-
 import { useEffect, useState } from "react";
 import { EditionShell } from "@/components/edition/shell";
 import { editionTreasures, type EditionTreasure } from "@/lib/edition/catalog";
-import { readEdition } from "@/lib/edition/progress";
+import { stepsFor } from "@/lib/edition/adventure";
+import { readAdventure, readEdition } from "@/lib/edition/progress";
 
 export function TreasureCard({ treasure }: { treasure: EditionTreasure }) {
   const [found, setFound] = useState(false);
+  const [started, setStarted] = useState(false);
   useEffect(() => {
-    const sync = () => setFound(readEdition().ids.includes(treasure.id));
+    const sync = () => {
+      setFound(readEdition().ids.includes(treasure.id));
+      setStarted(readAdventure(treasure.id).step > 0);
+    };
     sync();
     window.addEventListener("totolot-edition", sync);
     return () => window.removeEventListener("totolot-edition", sync);
   }, [treasure.id]);
+  const steps = stepsFor(treasure).length;
 
   return (
     <Link to="/treasure/$id" params={{ id: treasure.id }} className="treasure-card">
@@ -33,8 +39,8 @@ export function TreasureCard({ treasure }: { treasure: EditionTreasure }) {
         <h3>{treasure.title}</h3>
         <p className="region-name">{treasure.region}</p>
         <div className="card-bottom">
-          <span>1 énigme</span>
-          <span>{found ? "Dans la collection" : "À découvrir"}</span>
+          <span>{steps} étapes</span>
+          <span>{found ? "Dans la collection" : started ? "Récit commencé" : "À découvrir"}</span>
         </div>
       </div>
     </Link>
