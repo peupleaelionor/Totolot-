@@ -476,6 +476,9 @@
 .edition .step-rail .is-now,.edition .path-strip .is-now{background:#C9A227;color:#140c08}
 .edition .step-rail .is-done,.edition .path-strip .is-done{color:#C9A227}
 .edition .now-bar{display:flex;justify-content:space-between;margin:-8px 0 12px;padding:10px 12px;border-radius:10px;background:#C9A227;color:#140c08;font-weight:700}
+.edition .mode-b{display:block;margin:12px 0 4px;padding:12px 14px;border:1px dashed var(--border);border-radius:12px;min-height:44px}
+.edition .mode-b strong{display:block;margin-top:4px}
+.edition .mode-b p:last-child{margin:4px 0 0;color:var(--muted-foreground)}
 .edition .fact-deck{margin-top:18px}
 .edition .unlock-button{position:sticky;bottom:108px;z-index:5;width:100%}
 @media(max-width:600px){

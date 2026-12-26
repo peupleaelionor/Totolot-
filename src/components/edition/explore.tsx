@@ -85,7 +85,7 @@ export function Explore() {
         <div className="hero-copy">
           <span className="edition-pill">
             <span />
-            France
+            Explorer
           </span>
           <h2>
             Regarde d’abord.
@@ -104,6 +104,11 @@ export function Explore() {
           <img src={chestSrc("Légendaire")} width={600} height={400} alt="Coffre fermé" />
         </div>
       </section>
+      <Link to="/evenements" className="mode-b">
+        <p className="eyebrow">Événements & Lots</p>
+        <strong>Aucune campagne en cours</strong>
+        <p>Les campagnes avec lots physiques apparaîtront ici.</p>
+      </Link>
       <section className="expedition-progress" aria-label="Progression">
         <div>
           <p className="eyebrow">Ta partie</p>
