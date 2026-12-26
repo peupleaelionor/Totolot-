@@ -5,9 +5,9 @@ import { FirstDay } from "@/components/edition/first-day";
 import { EditionShell } from "@/components/edition/shell";
 import { chestSrc } from "@/lib/edition/art";
 import { editionTreasures, type EditionTreasure } from "@/lib/edition/catalog";
-import { stepsFor } from "@/lib/edition/adventure";
 import { resumeTarget } from "@/lib/edition/path";
 import { dossierOf } from "@/lib/edition/places";
+import { questionCount } from "@/lib/edition/riddles";
 import { readAdventure, readEdition } from "@/lib/edition/progress";
 
 export function TreasureCard({ treasure }: { treasure: EditionTreasure }) {
@@ -22,7 +22,6 @@ export function TreasureCard({ treasure }: { treasure: EditionTreasure }) {
     window.addEventListener("totolot-edition", sync);
     return () => window.removeEventListener("totolot-edition", sync);
   }, [treasure.id]);
-  const steps = stepsFor(treasure).length;
 
   return (
     <Link to="/treasure/$id" params={{ id: treasure.id }} className="treasure-card">
@@ -43,7 +42,7 @@ export function TreasureCard({ treasure }: { treasure: EditionTreasure }) {
         <h3>{treasure.title}</h3>
         <p className="region-name">{dossierOf(treasure.id)?.hook}</p>
         <div className="card-bottom">
-          <span>{steps} étapes</span>
+          <span>{questionCount(treasure.id)} questions</span>
           <span>{found ? "Dans la collection" : started ? "Récit commencé" : "À découvrir"}</span>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { AdventureFrame, AdventurePlay } from "@/components/edition/play";
+import { CityRiddles } from "@/components/edition/city-riddles";
 import { FactDeck } from "@/components/edition/fact-deck";
 import { EditionShell } from "@/components/edition/shell";
 import { editionTreasures } from "@/lib/edition/catalog";
@@ -28,6 +29,7 @@ function TreasurePage() {
       <AdventureFrame treasure={treasure}>
         <AdventurePlay key={treasure.id} treasure={treasure} />
         <FactDeck id={treasure.id} />
+        <CityRiddles cityId={treasure.id} />
       </AdventureFrame>
     </EditionShell>
   );
