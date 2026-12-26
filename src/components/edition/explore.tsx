@@ -91,7 +91,7 @@ export function Explore() {
             <br />
             Réponds ensuite.
           </h2>
-          <p>Bordeaux ouvre le chemin. Les quatre autres villes sont déjà jouables.</p>
+          <p>Dix bonnes réponses dans une ville. Ensuite, seulement, le coffre.</p>
           <Link className="gold-button" to="/treasure/$id" params={{ id: "bordeaux" }}>
             Commencer à Bordeaux <ArrowRight size={16} />
           </Link>

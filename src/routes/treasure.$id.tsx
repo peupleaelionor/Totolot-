@@ -27,9 +27,9 @@ function TreasurePage() {
   return (
     <EditionShell>
       <AdventureFrame treasure={treasure}>
+        <CityRiddles cityId={treasure.id} />
         <AdventurePlay key={treasure.id} treasure={treasure} />
         <FactDeck id={treasure.id} />
-        <CityRiddles cityId={treasure.id} />
       </AdventureFrame>
     </EditionShell>
   );

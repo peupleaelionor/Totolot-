@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { extraAnswers } from "@/lib/edition/answers.server";
 
 const answers: Record<string, number> = {
   bordeaux: 0,
@@ -7,18 +8,7 @@ const answers: Record<string, number> = {
   lyon: 2,
   marseille: 3,
   strasbourg: 0,
-  "miroir-deau": 0,
-  "porte-cailhau": 1,
-  "grosse-cloche": 1,
-  "notre-dame": 2,
-  "pont-neuf": 1,
-  "place-vendome": 0,
-  fourviere: 1,
-  bellecour: 1,
-  "vieux-port": 0,
-  "le-panier": 1,
-  cathedrale: 2,
-  kammerzell: 1,
+  ...extraAnswers,
 };
 
 export const answerEdition = createServerFn({ method: "POST" })

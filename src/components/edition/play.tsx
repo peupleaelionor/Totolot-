@@ -8,6 +8,7 @@ import { resumeTarget, stepNames } from "@/lib/edition/path";
 import { writeChronicle } from "@/lib/edition/chronicle";
 import { choiceMatches } from "@/lib/edition/seal";
 import { answerEdition } from "@/lib/edition.functions";
+import { CHEST_AT, correctInCity } from "@/lib/edition/riddles";
 import { keepFragment, keepJournal, openChest, readAdventure, readEdition, type AdventureSave } from "@/lib/edition/progress";
 
 export function AdventurePlay({ treasure }: { treasure: EditionTreasure }) {
@@ -18,14 +19,22 @@ export function AdventurePlay({ treasure }: { treasure: EditionTreasure }) {
   const [hint, setHint] = useState(false);
   const [note, setNote] = useState("");
   const [pending, setPending] = useState(false);
+  const [score, setScore] = useState(0);
 
   useEffect(() => {
     setSave(readAdventure(treasure.id));
     setOpened(readEdition().ids.includes(treasure.id));
+    setScore(correctInCity(treasure.id));
     setChoice(null);
     setHint(false);
     setNote("");
+    window.addEventListener("totolot-edition", syncScore);
+    return () => window.removeEventListener("totolot-edition", syncScore);
   }, [treasure.id]);
+
+  function syncScore() {
+    setScore(correctInCity(treasure.id));
+  }
 
   const step = steps[save.step];
   const lastFragment = save.fragments[save.fragments.length - 1]?.text;
@@ -197,37 +206,49 @@ export function AdventurePlay({ treasure }: { treasure: EditionTreasure }) {
         </>
       ) : null}
       {step.kind === "chest" ? (
-        <>
-          <img className="success-chest chest-bloom" src={chestSrc(treasure.rarity)} alt="" width={320} height={240} />
-          <div className="question-card">
-            <h2>Le coffre peut s’ouvrir.</h2>
-          </div>
-          <button
-            type="button"
-            className="gold-button unlock-button"
-            onClick={() => {
-              const started = readAdventure(treasure.id).fragments[0]?.at;
-              openChest(treasure.id, step.rank, step.finale);
-              const saved = readAdventure(treasure.id);
-              keepJournal(
-                treasure.id,
-                writeChronicle({
-                  aventureId: treasure.id,
-                  city: treasure.city,
-                  place: treasure.place,
-                  fragments: saved.fragments.map((fragment) => fragment.text),
-                  rank: step.rank,
-                  photo: saved.photo,
-                  startedAt: started,
-                }),
-              );
-              setOpened(true);
-              setSave(readAdventure(treasure.id));
-            }}
-          >
-            Ouvrir le coffre <ArrowRight size={16} />
-          </button>
-        </>
+        score < CHEST_AT ? (
+          <>
+            <img className="success-chest is-locked" src={chestSrc(treasure.rarity)} alt="" width={320} height={240} />
+            <div className="question-card">
+              <h2>
+                Encore {CHEST_AT - score} bonne{CHEST_AT - score > 1 ? "s" : ""} réponse{CHEST_AT - score > 1 ? "s" : ""}
+              </h2>
+              <p>Le coffre ne s’ouvre pas avant. Les questions sont juste en dessous.</p>
+            </div>
+          </>
+        ) : (
+          <>
+            <img className="success-chest chest-bloom" src={chestSrc(treasure.rarity)} alt="" width={320} height={240} />
+            <div className="question-card">
+              <h2>Le coffre peut s’ouvrir.</h2>
+            </div>
+            <button
+              type="button"
+              className="gold-button unlock-button"
+              onClick={() => {
+                const started = readAdventure(treasure.id).fragments[0]?.at;
+                openChest(treasure.id, step.rank, step.finale);
+                const saved = readAdventure(treasure.id);
+                keepJournal(
+                  treasure.id,
+                  writeChronicle({
+                    aventureId: treasure.id,
+                    city: treasure.city,
+                    place: treasure.place,
+                    fragments: saved.fragments.map((fragment) => fragment.text),
+                    rank: step.rank,
+                    photo: saved.photo,
+                    startedAt: started,
+                  }),
+                );
+                setOpened(true);
+                setSave(readAdventure(treasure.id));
+              }}
+            >
+              Ouvrir le coffre <ArrowRight size={16} />
+            </button>
+          </>
+        )
       ) : null}
       {note ? (
         <p className="answer-feedback" role="status">

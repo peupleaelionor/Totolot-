@@ -479,7 +479,16 @@
 .edition .mode-b{display:block;margin:12px 0 4px;padding:12px 14px;border:1px dashed var(--border);border-radius:12px;min-height:44px}
 .edition .mode-b strong{display:block;margin-top:4px}
 .edition .mode-b p:last-child{margin:4px 0 0;color:var(--muted-foreground)}
-.edition .fact-deck{margin-top:18px}
+.edition .hero-chest,.edition .card-visual,.edition .success-chest{overflow:hidden}
+.edition .hero-chest img,.edition .card-visual img,.edition .success-chest,.edition .onboarding>img{mix-blend-mode:normal;object-fit:cover;object-position:center 46%;mask-image:none;transform:scale(1.55)}
+.edition .success-chest.is-locked,.edition .is-locked{filter:grayscale(1) brightness(.55);transform:scale(1.35)}
+@media(max-width:600px){
+  .edition .hero-chest{position:relative;top:auto;right:auto;width:100%;height:168px;margin-top:8px}
+  .edition .hero-chest img{width:100%;height:168px;mask-image:none;transform:scale(1.45)}
+  .edition .hero-copy .gold-button{margin-top:16px}
+  .edition .card-visual{height:120px}
+  .edition .card-visual img{height:120px}
+}
 .edition .unlock-button{position:sticky;bottom:108px;z-index:5;width:100%}
 @media(max-width:600px){
   .edition .intro-row{display:none}
