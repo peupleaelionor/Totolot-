@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { extraAnswers } from "@/lib/edition/answers.server";
+import { aroundAnswers } from "@/lib/edition/around-answers";
 
 const answers: Record<string, number> = {
   bordeaux: 0,
@@ -9,6 +10,7 @@ const answers: Record<string, number> = {
   marseille: 3,
   strasbourg: 0,
   ...extraAnswers,
+  ...aroundAnswers,
 };
 
 export const answerEdition = createServerFn({ method: "POST" })

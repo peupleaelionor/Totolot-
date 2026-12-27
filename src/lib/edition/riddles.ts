@@ -2114,8 +2114,10 @@ export const cityRiddles: CityRiddle[] = [
   }
 ];
 
+import { aroundRiddles } from "@/lib/edition/around";
+
 export function riddlesFor(cityId: string) {
-  return cityRiddles.filter((riddle) => riddle.cityId === cityId);
+  return [...cityRiddles, ...aroundRiddles].filter((riddle) => riddle.cityId === cityId);
 }
 
 export function questionCount(cityId: string) {

@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { getSql } from "@/lib/db";
+import { aroundAnswers } from "@/lib/edition/around-answers";
 import { editionTreasures } from "@/lib/edition/catalog";
 
 const answers: Record<string, number> = {
@@ -9,6 +10,7 @@ const answers: Record<string, number> = {
   lyon: 2,
   marseille: 3,
   strasbourg: 0,
+  ...aroundAnswers,
 };
 
 const treasureId = z.string().refine((id) => id in answers);

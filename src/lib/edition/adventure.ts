@@ -40,6 +40,20 @@ const bordeauxPlace: PlaceStep = {
   fragment: "Les fontaines entourent la colonne. D’ici, la Liberté n’est plus une idée : elle est au-dessus de vous.",
 };
 
+const around = new Set([
+  "lormont",
+  "cenon",
+  "bassens",
+  "ambares",
+  "ambes",
+  "blaye",
+  "bourg",
+  "cubzac",
+  "creon",
+  "castillon",
+  "saint-emilion",
+]);
+
 export function stepsFor(treasure: EditionTreasure): AdventureStep[] {
   const observe: ObserveStep = {
     kind: "observe",
@@ -48,6 +62,9 @@ export function stepsFor(treasure: EditionTreasure): AdventureStep[] {
     hint: treasure.hint,
     fragment: treasure.story,
   };
+  if (around.has(treasure.id)) {
+    return [{ kind: "chest", rank: `Marcheur de ${treasure.city}`, finale: treasure.story }];
+  }
   if (treasure.id !== "bordeaux") {
     return [observe, { kind: "chest", rank: `Lecteur de ${treasure.city}`, finale: treasure.story }];
   }

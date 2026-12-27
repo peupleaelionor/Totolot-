@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { distanceMeters, stepsFor, type AdventureStep } from "@/lib/edition/adventure";
 import { chestFilmSrc, chestSrc, letters, openChestSrc } from "@/lib/edition/art";
 import { type EditionTreasure } from "@/lib/edition/catalog";
-import { resumeTarget, stepNames } from "@/lib/edition/path";
 import { writeChronicle } from "@/lib/edition/chronicle";
+import { resumeTarget } from "@/lib/edition/path";
 import { choiceMatches } from "@/lib/edition/seal";
 import { answerEdition } from "@/lib/edition.functions";
 import { CHEST_AT, correctInCity } from "@/lib/edition/riddles";
@@ -130,10 +130,10 @@ export function AdventurePlay({ treasure }: { treasure: EditionTreasure }) {
   return (
     <div className="detail-content">
       <ol className="step-rail" aria-label="Parcours">
-        {stepNames.map((name, index) => (
-          <li key={name} className={index === save.step ? "is-now" : index < save.step ? "is-done" : ""}>
+        {steps.map((item, index) => (
+          <li key={item.kind} className={index === save.step ? "is-now" : index < save.step ? "is-done" : ""}>
             <span>{index + 1}</span>
-            {name}
+            {item.kind === "observe" ? "Question" : item.kind === "place" ? "Lieu" : item.kind === "trace" ? "Photo" : "Coffre"}
           </li>
         ))}
       </ol>

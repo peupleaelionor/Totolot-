@@ -122,26 +122,42 @@ export function Explore() {
         </div>
         <progress value={found} max={editionTreasures.length} />
       </section>
-      <ol className="path-strip" aria-label="Ordre des villes">
-        {editionTreasures.map((treasure, index) => {
-          const done = opened.includes(treasure.id);
-          const currentStop = current === treasure.id;
-          return (
-            <li key={treasure.id}>
-              <Link to="/treasure/$id" params={{ id: treasure.id }} className={done ? "is-done" : currentStop ? "is-now" : ""}>
-                <span>{index + 1}</span>
-                {treasure.city}
-              </Link>
-            </li>
-          );
-        })}
+      <ol className="path-strip" aria-label="Grandes villes">
+        {editionTreasures
+          .filter((treasure) => treasure.region !== "Autour de Bordeaux")
+          .map((treasure, index) => {
+            const done = opened.includes(treasure.id);
+            const currentStop = current === treasure.id;
+            return (
+              <li key={treasure.id}>
+                <Link to="/treasure/$id" params={{ id: treasure.id }} className={done ? "is-done" : currentStop ? "is-now" : ""}>
+                  <span>{index + 1}</span>
+                  {treasure.city}
+                </Link>
+              </li>
+            );
+          })}
+      </ol>
+      <ol className="path-strip" aria-label="Autour de Bordeaux">
+        {editionTreasures
+          .filter((treasure) => treasure.region === "Autour de Bordeaux")
+          .map((treasure) => {
+            const done = opened.includes(treasure.id);
+            return (
+              <li key={treasure.id}>
+                <Link to="/treasure/$id" params={{ id: treasure.id }} className={done ? "is-done" : ""}>
+                  {treasure.city}
+                </Link>
+              </li>
+            );
+          })}
       </ol>
       <section className="explore-section">
         <div className="section-title">
           <div>
-            <p className="eyebrow">Les cinq villes</p>
+            <p className="eyebrow">Autour, ça compte aussi</p>
             <h2>
-              Choisis par où tu commences <span>{editionTreasures.length}</span>
+              Bordeaux, puis la rive droite et les villages <span>{editionTreasures.length}</span>
             </h2>
           </div>
           <Link to="/map" className="text-link">
